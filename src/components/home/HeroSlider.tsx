@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { motion, useScroll, useTransform, type Variants } from "framer-motion";
 import { Pill } from "@/components/ui/Pill";
 import { useIsDesktop } from "@/components/motion/useIsDesktop";
@@ -60,8 +61,14 @@ export function HeroSlider() {
           className={`${styles.slide} ${idx === active ? styles.slideActive : ""}`}
           aria-hidden={idx !== active}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element -- panoramic full-bleed hero slide */}
-          <img src={slide.src} alt={slide.alt} className={styles.bgImg} />
+          <Image
+            src={slide.src}
+            alt={slide.alt}
+            fill
+            sizes="100vw"
+            priority={idx === 0}
+            className={styles.bgImg}
+          />
         </div>
       ))}
 
@@ -80,8 +87,7 @@ export function HeroSlider() {
           className={`${styles.slideFg} ${idx === active ? styles.slideActive : ""}`}
           aria-hidden
         >
-          {/* eslint-disable-next-line @next/next/no-img-element -- sky-masked mountain foreground cutout */}
-          <img src={slide.fg} alt="" className={styles.bgImg} />
+          <Image src={slide.fg} alt="" fill sizes="100vw" className={styles.bgImg} />
         </div>
       ))}
 

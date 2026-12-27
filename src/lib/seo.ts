@@ -18,6 +18,13 @@ export function absoluteUrl(path = "/") {
   return new URL(path, SITE_URL).toString();
 }
 
+// Escapes "<" so JSON-LD injected via dangerouslySetInnerHTML can't break out
+// of its <script> tag (e.g. an admin-entered name/description containing
+// "</script><script>...").
+export function safeJsonLd(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
 export function pageMetadata({
   title,
   description,
@@ -46,6 +53,31 @@ export function realEstateAgentJsonLd() {
     telephone: CONTACT.phoneE164,
     areaServed: ["Ulwe", "Kharghar", "Panvel", "Taloja", "Dronagiri"],
     address: { "@type": "PostalAddress", streetAddress: CONTACT.address },
+  };
+}
+
+export function realEstateListingJsonLd(project: {
+  name: string;
+  slug: string;
+  description: string;
+  location: string;
+  land_area: string;
+  plot_sizes: string;
+  heroImage: string;
+  gallery: string[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "RealEstateListing",
+    name: project.name,
+    description: project.description,
+    url: absoluteUrl(`/properties/${project.slug}`),
+    image: [project.heroImage, ...project.gallery].filter(Boolean).map((p) => absoluteUrl(p)),
+    address: { "@type": "PostalAddress", addressLocality: project.location, addressRegion: "Maharashtra", addressCountry: "IN" },
+    additionalProperty: [
+      { "@type": "PropertyValue", name: "Land Area", value: project.land_area },
+      { "@type": "PropertyValue", name: "Plot Sizes", value: project.plot_sizes },
+    ],
   };
 }
 

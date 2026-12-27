@@ -2,8 +2,11 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { EASE } from "@/components/motion/tokens";
 import styles from "./ServicesAccordion.module.css";
+
+const MotionImage = motion.create(Image);
 
 const SERVICES = [
   {
@@ -104,11 +107,13 @@ export function ServicesAccordion() {
             </span>
             <AnimatePresence initial={false}>
               {isOpen && (
-                // eslint-disable-next-line @next/next/no-img-element -- crisp inline thumbnail inside active accordion row
-                <motion.img
+                <MotionImage
                   key="photo"
                   src={service.image}
                   alt={service.alt}
+                  width={280}
+                  height={158}
+                  sizes="280px"
                   className={styles.photo}
                   initial={{ opacity: 0, scale: 0.92 }}
                   animate={{ opacity: 1, scale: 1 }}

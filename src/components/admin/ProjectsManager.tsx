@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { Skeleton } from "@/components/ui/Skeleton";
 import styles from "./ProjectsManager.module.css";
 
 interface AdminProject {
@@ -187,7 +188,17 @@ export function ProjectsManager() {
       {warning && <div className={styles.banner}>{warning}</div>}
 
       {loading ? (
-        <p className={styles.muted}>Loading projects...</p>
+        <div className={styles.grid}>
+          {Array.from({ length: 6 }).map((_, i) => (
+            <div key={i} className={styles.card}>
+              <Skeleton height="auto" width="100%" className={styles.cardImg} />
+              <div style={{ padding: 14, display: "flex", flexDirection: "column", gap: 8 }}>
+                <Skeleton height={16} width="70%" />
+                <Skeleton height={12} width="45%" />
+              </div>
+            </div>
+          ))}
+        </div>
       ) : (
         <div className={styles.grid}>
           {projects.map((p) => (

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Pill } from "@/components/ui/Pill";
 import { ServicesAccordion } from "@/components/home/ServicesAccordion";
 import { PromisesSlider } from "@/components/home/PromisesSlider";
@@ -171,6 +172,8 @@ export default function HomePage() {
           alt="Rohit Kumawat, Founder and Land Advisor"
           className={styles.founderPhoto}
           wrapClassName={styles.founderPhotoWrap}
+          width={864}
+          height={983}
         />
       </section>
 
@@ -215,6 +218,8 @@ export default function HomePage() {
                       alt={t.alt}
                       className={styles.projectImg}
                       delay={idx * 0.08}
+                      fill
+                      sizes="(max-width: 860px) 82vw, (max-width: 1024px) 50vw, 33vw"
                     />
                     <span className={styles.projectRera}>RERA: {t.rera}</span>
                   </div>
@@ -239,7 +244,15 @@ export default function HomePage() {
             {MORE_TOWNSHIPS.map((t, idx) => (
               <Reveal key={t.name} delay={idx * 0.08} direction={idx % 2 === 0 ? "left" : "right"}>
                 <Link href={`/properties/${t.slug}`} className={styles.moreCard}>
-                  <ClipReveal src={t.image} alt={t.alt} className={styles.moreImg} delay={idx * 0.08} />
+                  <ClipReveal
+                    src={t.image}
+                    alt={t.alt}
+                    className={styles.moreImg}
+                    delay={idx * 0.08}
+                    width={140}
+                    height={105}
+                    sizes="(max-width: 860px) 100vw, 140px"
+                  />
                   <div className={styles.moreBody}>
                     <h3 className={styles.whyCardTitle}>{t.name}</h3>
                     <p className={styles.projectLoc}>
@@ -259,10 +272,12 @@ export default function HomePage() {
         <div className={styles.container}>
           <div className={styles.trustGrid}>
             <Reveal direction="left">
-              {/* eslint-disable-next-line @next/next/no-img-element -- editorial outdoor site-visit consultation photo */}
-              <img
+              <Image
                 src="/images/trust-documents-visit.jpg"
                 alt="Rohit Kumawat calmly explaining land documents outdoors to an Indian family in Panvel"
+                width={1344}
+                height={756}
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 className={styles.trustPhoto}
               />
             </Reveal>
@@ -295,8 +310,14 @@ export default function HomePage() {
           <div className={styles.whyGrid} data-lenis-prevent>
             {WHY_NAVI_MUMBAI.map((item, idx) => (
               <Reveal key={item.title} delay={idx * 0.08} className={styles.whyCard}>
-                {/* eslint-disable-next-line @next/next/no-img-element -- infrastructure card photo */}
-                <img src={item.image} alt={item.alt} className={styles.whyImg} />
+                <Image
+                  src={item.image}
+                  alt={item.alt}
+                  width={1200}
+                  height={750}
+                  sizes="(max-width: 860px) 82vw, (max-width: 1024px) 50vw, 25vw"
+                  className={styles.whyImg}
+                />
                 <div className={styles.whyBody}>
                   <h3 className={styles.whyCardTitle}>{item.title}</h3>
                   <p className={styles.whyCardText}>{item.text}</p>
@@ -331,10 +352,11 @@ export default function HomePage() {
 
       {/* 10. Closing Panoramic Hero-Style CTA Section */}
       <section id="contact" className={styles.closing}>
-        {/* eslint-disable-next-line @next/next/no-img-element -- closing evening panoramic banner */}
-        <img
+        <Image
           src="/images/bliss-site-1.jpg"
           alt="Evening view of Riyasat Bliss grand entrance gate and colonnade"
+          fill
+          sizes="100vw"
           className={styles.closingPhoto}
         />
         <div className={styles.closingScrim} aria-hidden />

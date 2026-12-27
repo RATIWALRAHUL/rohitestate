@@ -2,8 +2,11 @@
 
 import { AnimatePresence, motion, type PanInfo } from "framer-motion";
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { Reveal } from "@/components/motion/Reveal";
 import styles from "./ProjectGallery.module.css";
+
+const MotionImage = motion.create(Image);
 
 export function ProjectGallery({
   images,
@@ -51,8 +54,13 @@ export function ProjectGallery({
               className={`${styles.card} ${idx === 0 ? styles.cardWide : ""}`}
               aria-label={`Open ${projectName} photo ${idx + 1}`}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element -- responsive gallery grid */}
-              <img src={src} alt={`${projectName} — view ${idx + 1}`} className={styles.img} />
+              <Image
+                src={src}
+                alt={`${projectName} — view ${idx + 1}`}
+                fill
+                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                className={styles.img}
+              />
             </button>
           </Reveal>
         ))}
@@ -90,11 +98,13 @@ export function ProjectGallery({
             >
               ←
             </button>
-            {/* eslint-disable-next-line @next/next/no-img-element -- lightbox full image */}
-            <motion.img
+            <MotionImage
               key={active}
               src={images[active]}
               alt={`${projectName} — full view ${active + 1}`}
+              width={1600}
+              height={1200}
+              sizes="92vw"
               className={styles.lightboxImg}
               onClick={(e) => e.stopPropagation()}
               drag="x"

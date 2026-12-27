@@ -118,18 +118,20 @@ export async function POST(req: Request) {
       source: body?.source ? String(body.source).trim() : "contact-page",
     });
 
-    // Fire both Rohit alert + User confirmation via Meta WhatsApp Cloud API (non-blocking)
-    const whatsapp = await notifyLeadOnWhatsApp({
+    // Fire both Rohit alert + User confirmation via Meta WhatsApp Cloud API.
+    // Not awaited: the inquiry is already saved, so don't make the caller wait
+    // on an external API call before getting their success response.
+    notifyLeadOnWhatsApp({
       name,
       phone,
       node: doc.node,
       project: doc.project,
       visitDate: doc.visitDate,
       message: doc.message,
-    });
+    }).catch((err) => console.error("[POST /api/inquiries] whatsapp notify failed:", err));
 
     return NextResponse.json(
-      { saved: true, id: String(doc._id), inquiry: doc, whatsapp },
+      { saved: true, id: String(doc._id), inquiry: doc },
       { status: 201 }
     );
   } catch (err) {

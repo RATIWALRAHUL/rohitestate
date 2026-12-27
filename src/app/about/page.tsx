@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { SmartHeader } from "@/components/layout/SmartHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { FloatingActions } from "@/components/layout/FloatingActions";
@@ -67,10 +68,12 @@ export default function AboutPage() {
           </Reveal>
 
           <Reveal direction="right" delay={0.1} className={styles.portraitWrap}>
-            {/* eslint-disable-next-line @next/next/no-img-element -- transparent PNG cutout */}
-            <img
+            <Image
               src="/images/rohit-cutout.png"
               alt="Rohit Kumawat, Founder and Land Advisor"
+              width={864}
+              height={983}
+              sizes="(max-width: 768px) 90vw, 490px"
               className={styles.portrait}
             />
           </Reveal>
@@ -120,10 +123,11 @@ export default function AboutPage() {
 
       {/* Closing CTA */}
       <section id="contact" className={homeStyles.closing}>
-        {/* eslint-disable-next-line @next/next/no-img-element -- closing evening banner */}
-        <img
+        <Image
           src="/images/trust-documents-visit.jpg"
           alt="Rohit Kumawat reviewing land papers outdoors with a family"
+          fill
+          sizes="100vw"
           className={homeStyles.closingPhoto}
         />
         <div className={homeStyles.closingScrim} aria-hidden />

@@ -11,6 +11,7 @@ const STATIC_PAGES: Array<{ path: string; priority: number; changeFrequency: Met
   { path: "/services", priority: 0.8, changeFrequency: "monthly" },
   { path: "/why-navi-mumbai", priority: 0.8, changeFrequency: "monthly" },
   { path: "/contact", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/properties", priority: 0.7, changeFrequency: "weekly" },
   { path: "/privacy-policy", priority: 0.3, changeFrequency: "yearly" },
   { path: "/terms-of-service", priority: 0.3, changeFrequency: "yearly" },
 ];

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Skeleton } from "@/components/ui/Skeleton";
 import styles from "./LeadsDashboard.module.css";
 
 interface Lead {
@@ -456,7 +457,23 @@ export function LeadsDashboard() {
       )}
 
       {loading ? (
-        <p className={styles.empty}>Loading inquiries...</p>
+        <div className={styles.tableCard}>
+          <div className={styles.tableWrap}>
+            <table className={styles.table}>
+              <tbody>
+                {Array.from({ length: 6 }).map((_, row) => (
+                  <tr key={row} className={styles.row}>
+                    {Array.from({ length: 6 }).map((__, col) => (
+                      <td key={col}>
+                        <Skeleton height={14} width={col === 0 ? "80%" : "60%"} />
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
       ) : leads.length === 0 ? (
         <div className={styles.emptyBox}>
           <p>No inquiries found.</p>

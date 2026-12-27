@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { SmartHeader } from "@/components/layout/SmartHeader";
@@ -9,11 +10,13 @@ import { PinIcon } from "@/components/ui/icons";
 import { Reveal } from "@/components/motion/Reveal";
 import { ProjectGallery } from "@/components/properties/ProjectGallery";
 import { getAllProjects, getLiveOtherProjects, getLiveProjectBySlug } from "@/lib/projects";
-import { CONTACT, pageMetadata } from "@/lib/seo";
+import { CONTACT, pageMetadata, realEstateListingJsonLd, breadcrumbJsonLd, safeJsonLd } from "@/lib/seo";
 import styles from "./PropertyDetail.module.css";
 import homeStyles from "../../Home.module.css";
 
-export const dynamic = "force-dynamic";
+// ISR instead of force-dynamic: property details rarely change minute-to-minute,
+// so serve a cached render for 60s instead of hitting Mongo on every request.
+export const revalidate = 60;
 
 export function generateStaticParams() {
   return getAllProjects().map((p) => ({ slug: p.slug }));
@@ -51,14 +54,34 @@ export default async function PropertyDetailPage({
 
   return (
     <div className={styles.page}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: safeJsonLd(realEstateListingJsonLd(project)),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: safeJsonLd(
+            breadcrumbJsonLd([
+              { name: "Home", path: "/" },
+              { name: "Projects", path: "/#projects" },
+              { name: project.name, path: `/properties/${project.slug}` },
+            ])
+          ),
+        }}
+      />
       <SmartHeader />
 
       {/* 1. Panoramic Hero with Giant Property Name Watermark */}
       <section id="top" className={styles.hero}>
-        {/* eslint-disable-next-line @next/next/no-img-element -- full-bleed project hero photo */}
-        <img
+        <Image
           src={project.heroImage}
           alt={`${project.name} — ${project.location}`}
+          fill
+          priority
+          sizes="100vw"
           className={styles.heroBg}
         />
         <div className={styles.heroScrim} aria-hidden />
@@ -132,10 +155,12 @@ export default async function PropertyDetailPage({
 
           {project.overviewImage && (
             <Reveal direction="right" delay={0.1}>
-              {/* eslint-disable-next-line @next/next/no-img-element -- project overview visual */}
-              <img
+              <Image
                 src={project.overviewImage}
                 alt={`${project.name} overview`}
+                width={800}
+                height={840}
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 className={styles.overviewImg}
               />
             </Reveal>
@@ -190,10 +215,12 @@ export default async function PropertyDetailPage({
 
           {project.layoutImage && (
             <Reveal direction="right" delay={0.1} className={styles.layoutCard}>
-              {/* eslint-disable-next-line @next/next/no-img-element -- official layout map */}
-              <img
+              <Image
                 src={project.layoutImage}
                 alt={`${project.name} official layout plan`}
+                width={1200}
+                height={900}
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 className={styles.layoutImg}
               />
               <div className={styles.layoutCaption}>
@@ -232,10 +259,12 @@ export default async function PropertyDetailPage({
               </div>
             </div>
             {project.qrImage && (
-              // eslint-disable-next-line @next/next/no-img-element -- official MahaRERA QR code
-              <img
+              <Image
                 src={project.qrImage}
                 alt={`MahaRERA QR code for ${project.name}`}
+                width={120}
+                height={120}
+                sizes="120px"
                 className={styles.qrImg}
               />
             )}
@@ -252,8 +281,14 @@ export default async function PropertyDetailPage({
             {others.map((o, idx) => (
               <Reveal key={o.slug} delay={idx * 0.08}>
                 <Link href={`/properties/${o.slug}`} className={styles.otherCard}>
-                  {/* eslint-disable-next-line @next/next/no-img-element -- related project card */}
-                  <img src={o.heroImage} alt={o.name} className={styles.otherImg} />
+                  <Image
+                    src={o.heroImage}
+                    alt={o.name}
+                    width={800}
+                    height={600}
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className={styles.otherImg}
+                  />
                   <div className={styles.otherBody}>
                     <h3 className={styles.otherName}>{o.name}</h3>
                     <p className={styles.otherMeta}>{o.land_area} · {o.rera_number}</p>
@@ -267,10 +302,11 @@ export default async function PropertyDetailPage({
 
       {/* 9. Closing CTA */}
       <section id="contact" className={homeStyles.closing}>
-        {/* eslint-disable-next-line @next/next/no-img-element -- closing evening banner */}
-        <img
+        <Image
           src={project.heroImage}
           alt={`${project.name} evening CTA banner`}
+          fill
+          sizes="100vw"
           className={homeStyles.closingPhoto}
         />
         <div className={homeStyles.closingScrim} aria-hidden />

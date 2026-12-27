@@ -1,3 +1,4 @@
+import { cache } from "react";
 import projectsRaw from "../../public/projects/ALL_PROJECTS.json";
 import { connectDB } from "@/lib/db/connect";
 import { ProjectModel } from "@/lib/db/models/Project";
@@ -92,7 +93,9 @@ function isDbConfigured(): boolean {
   return Boolean(uri) && !uri.includes("<db_password>");
 }
 
-export async function getLiveProjects(): Promise<Project[]> {
+// cache() dedupes repeated calls within one request (e.g. generateMetadata +
+// the page body + getLiveOtherProjects would otherwise each re-query Mongo).
+export const getLiveProjects = cache(async (): Promise<Project[]> => {
   if (!isDbConfigured()) return ALL_PROJECTS;
   try {
     await connectDB();
@@ -132,7 +135,7 @@ export async function getLiveProjects(): Promise<Project[]> {
   } catch {
     return ALL_PROJECTS;
   }
-}
+});
 
 export async function getLiveProjectBySlug(slug: string): Promise<Project | undefined> {
   const list = await getLiveProjects();

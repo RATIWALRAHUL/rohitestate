@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { Skeleton } from "@/components/ui/Skeleton";
 
 interface MediaFile {
   fileId: string;
@@ -148,7 +149,17 @@ export function MediaLibrary() {
       )}
 
       {loading ? (
-        <p style={{ color: "#5b7184" }}>Loading ImageKit files...</p>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))",
+            gap: 16,
+          }}
+        >
+          {Array.from({ length: 8 }).map((_, i) => (
+            <Skeleton key={i} height={150} />
+          ))}
+        </div>
       ) : files.length === 0 ? (
         <div
           style={{

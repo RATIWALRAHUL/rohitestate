@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, DM_Sans } from "next/font/google";
 import { MotionConfig } from "framer-motion";
 import "./globals.css";
-import { SITE_NAME, SITE_URL, realEstateAgentJsonLd } from "@/lib/seo";
+import { SITE_NAME, SITE_URL, realEstateAgentJsonLd, safeJsonLd } from "@/lib/seo";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
-import { PageTransition } from "@/components/motion/PageTransition";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -43,13 +42,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <style>{`[data-anim]{opacity:1 !important;transform:none !important;filter:none !important;clip-path:none !important;}`}</style>
         </noscript>
         <MotionConfig reducedMotion="user">
-          <SmoothScroll>
-            <PageTransition>{children}</PageTransition>
-          </SmoothScroll>
+          <SmoothScroll>{children}</SmoothScroll>
         </MotionConfig>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(realEstateAgentJsonLd()) }}
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(realEstateAgentJsonLd()) }}
         />
       </body>
     </html>

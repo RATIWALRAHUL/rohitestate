@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { SmartHeader } from "@/components/layout/SmartHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { FloatingActions } from "@/components/layout/FloatingActions";
@@ -82,10 +83,12 @@ export default function WhyNaviMumbaiPage() {
       <SmartHeader />
 
       <section className={styles.hero}>
-        {/* eslint-disable-next-line @next/next/no-img-element -- full-bleed hero image */}
-        <img
+        <Image
           src="/images/atal-setu.jpg"
           alt="Atal Setu bridge connecting Mumbai and Navi Mumbai at sunset"
+          fill
+          priority
+          sizes="100vw"
           className={styles.heroBg}
         />
         <div className={styles.heroScrim} aria-hidden />
@@ -115,8 +118,14 @@ export default function WhyNaviMumbaiPage() {
           <div className={styles.grid}>
             {CATALYSTS.map((item, idx) => (
               <Reveal key={item.title} delay={idx * 0.07} className={styles.card}>
-                {/* eslint-disable-next-line @next/next/no-img-element -- catalyst card photo */}
-                <img src={item.image} alt={item.alt} className={styles.cardImg} />
+                <Image
+                  src={item.image}
+                  alt={item.alt}
+                  width={1200}
+                  height={750}
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className={styles.cardImg}
+                />
                 <div className={styles.cardBody}>
                   <h3 className={styles.cardTitle}>{item.title}</h3>
                   <p className={styles.cardText}>{item.text}</p>
@@ -147,10 +156,11 @@ export default function WhyNaviMumbaiPage() {
       </section>
 
       <section id="contact" className={homeStyles.closing}>
-        {/* eslint-disable-next-line @next/next/no-img-element -- closing evening banner */}
-        <img
+        <Image
           src="/images/bliss-site-1.jpg"
           alt="Evening view of Riyasat Bliss grand entrance gate"
+          fill
+          sizes="100vw"
           className={homeStyles.closingPhoto}
         />
         <div className={homeStyles.closingScrim} aria-hidden />

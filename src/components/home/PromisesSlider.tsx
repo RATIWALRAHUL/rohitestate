@@ -2,6 +2,7 @@
 
 import { motion, type PanInfo } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import styles from "./PromisesSlider.module.css";
 
 const PROMISES = [
@@ -124,11 +125,12 @@ export function PromisesSlider() {
       {/* Left photo stack (smooth cross-fade) */}
       <div className={styles.photoFrameLeft}>
         {PROMISES.map((p, idx) => (
-          // eslint-disable-next-line @next/next/no-img-element -- cross-fading slide image
-          <img
+          <Image
             key={`${p.title}-l`}
             src={p.left}
             alt={p.leftAlt}
+            fill
+            sizes="(max-width: 1024px) 45vw, 320px"
             className={`${styles.fadeImg} ${idx === i ? styles.fadeActive : ""}`}
             aria-hidden={idx !== i}
           />
@@ -194,11 +196,12 @@ export function PromisesSlider() {
       {/* Right photo stack (smooth cross-fade) */}
       <div className={styles.photoFrameRight}>
         {PROMISES.map((p, idx) => (
-          // eslint-disable-next-line @next/next/no-img-element -- cross-fading slide image
-          <img
+          <Image
             key={`${p.title}-r`}
             src={p.right}
             alt={p.rightAlt}
+            fill
+            sizes="(max-width: 1024px) 45vw, 320px"
             className={`${styles.fadeImg} ${idx === i ? styles.fadeActive : ""}`}
             aria-hidden={idx !== i}
           />

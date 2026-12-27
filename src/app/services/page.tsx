@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { SmartHeader } from "@/components/layout/SmartHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { FloatingActions } from "@/components/layout/FloatingActions";
@@ -97,8 +98,14 @@ export default function ServicesPage() {
               className={`${styles.serviceRow} ${idx % 2 === 1 ? styles.serviceReverse : ""}`}
             >
               <div className={styles.serviceImgWrap}>
-                {/* eslint-disable-next-line @next/next/no-img-element -- alternating service editorial image */}
-                <img src={s.image} alt={s.alt} className={styles.serviceImg} />
+                <Image
+                  src={s.image}
+                  alt={s.alt}
+                  width={880}
+                  height={605}
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className={styles.serviceImg}
+                />
               </div>
               <div className={styles.serviceBody}>
                 <span className={styles.serviceNo}>/ {s.no}</span>
@@ -134,10 +141,11 @@ export default function ServicesPage() {
       </section>
 
       <section id="contact" className={homeStyles.closing}>
-        {/* eslint-disable-next-line @next/next/no-img-element -- closing evening banner */}
-        <img
+        <Image
           src="/images/bliss-site-1.jpg"
           alt="Evening view of Riyasat Bliss grand entrance gate"
+          fill
+          sizes="100vw"
           className={homeStyles.closingPhoto}
         />
         <div className={homeStyles.closingScrim} aria-hidden />

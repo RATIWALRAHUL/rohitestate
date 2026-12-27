@@ -2,8 +2,11 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { Reveal } from "@/components/motion/Reveal";
 import { EASE } from "@/components/motion/tokens";
+
+const MotionImage = motion.create(Image);
 import styles from "./ProcessRail.module.css";
 
 const STEPS = [
@@ -103,11 +106,13 @@ export function ProcessRail() {
               </span>
               <AnimatePresence initial={false}>
                 {isOpen && (
-                  // eslint-disable-next-line @next/next/no-img-element -- crisp inline photo inside active accordion row
-                  <motion.img
+                  <MotionImage
                     key="photo"
                     src={step.image}
                     alt={step.alt}
+                    width={280}
+                    height={158}
+                    sizes="280px"
                     className={styles.photo}
                     initial={{ opacity: 0, scale: 0.92 }}
                     animate={{ opacity: 1, scale: 1 }}

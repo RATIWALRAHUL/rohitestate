@@ -2,20 +2,27 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import Image from "next/image";
 import { useIsDesktop } from "./useIsDesktop";
 import { DURATION, EASE } from "./tokens";
+
+const MotionImage = motion.create(Image);
 
 export function ParallaxImg({
   src,
   alt,
   className,
   wrapClassName,
+  width,
+  height,
   range = 40,
 }: {
   src: string;
   alt: string;
   className?: string;
   wrapClassName?: string;
+  width: number;
+  height: number;
   range?: number;
 }) {
   const ref = useRef<HTMLImageElement>(null);
@@ -32,7 +39,15 @@ export function ParallaxImg({
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: DURATION.reveal, ease: EASE }}
     >
-      <motion.img ref={ref} src={src} alt={alt} className={className} style={{ y }} />
+      <MotionImage
+        ref={ref}
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        className={className}
+        style={{ y }}
+      />
     </motion.div>
   );
 }
