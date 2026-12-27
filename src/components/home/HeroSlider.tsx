@@ -103,7 +103,7 @@ export function HeroSlider() {
             variants={lineVariants}
             style={{ display: "block" }}
           >
-            Build your dream home
+            Own genuine, dispute-free land
           </motion.span>
           <motion.span
             data-anim
@@ -113,7 +113,7 @@ export function HeroSlider() {
             variants={lineVariants}
             style={{ display: "block" }}
           >
-            on your own land in <span className={styles.titleAccent}>Navi Mumbai.</span>
+            in <span className={styles.titleAccent}>Navi Mumbai.</span>
           </motion.span>
         </h1>
         <p className={styles.desc}>

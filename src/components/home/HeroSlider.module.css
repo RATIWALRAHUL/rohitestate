@@ -141,7 +141,10 @@
 }
 
 .titleAccent {
-  color: var(--color-ink);
+  background: linear-gradient(120deg, #f8e5a4 0%, #e7c564 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
   filter: drop-shadow(0 4px 18px rgba(7, 21, 37, 0.4));
 }
 
