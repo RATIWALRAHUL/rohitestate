@@ -169,7 +169,7 @@ Spanning 13 acres, this modern-themed development offers residential plots and r
 - **Theme:** Nature & Serenity (Shiva Statue Waterfall Landmark)
 - **Location:** Village Panshil and Talegaon (Mohape, Panvel), Raigad - 410221
 - **Units:** Residential NA Plots
-- **Plot Sizes:** 1,100–2,500 sq. ft. (per PlotInNaviMumbai)
+- **Plot Sizes:** 1,100–2,500 sq. ft.
 - **Roads:** Wide internal township roads
 - **Source URL:** https://www.riyasatinfra.com/projects/navi-mumbai/ongoing/riyasat-bliss
 - **Images Folder:** `projects/riyasat-bliss/images` (22 real images)
@@ -316,7 +316,7 @@ Spread over 17 acres in Ambivali and inspired by a Modern Contemporary Theme, Ri
 - **Theme:** European Elegance Theme
 - **Location:** Vavandhal (Wavandhal), Old Mumbai-Pune Highway, Near Panvel, Tal. Khalapur, Dist. Raigad - 410206
 - **Units:** Luxury residential plots & shopping plaza (note: source page FAQ duplicates Sankalp text)
-- **Plot Sizes:** 1,200–3,500 sq. ft. (per PlotInNaviMumbai)
+- **Plot Sizes:** 1,200–3,500 sq. ft.
 - **Roads:** Wide internal township roads
 - **Source URL:** https://www.riyasatinfra.com/projects/navi-mumbai/ongoing/riyasat-royalcrest
 - **Images Folder:** `projects/riyasat-royalcrest/images` (17 real images)

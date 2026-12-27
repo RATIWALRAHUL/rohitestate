@@ -120,13 +120,14 @@
 
 @media (max-width: 600px) {
   .grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
   }
 
   .cardWide {
-    grid-column: span 1;
+    grid-column: span 2;
     grid-row: span 1;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 10;
     min-height: 0;
   }
 }

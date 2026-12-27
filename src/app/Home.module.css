@@ -8,7 +8,7 @@
   width: 100%;
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 0 clamp(20px, 4vw, 48px);
+  padding: 0 var(--gutter);
 }
 
 /* ===========================
@@ -201,7 +201,7 @@
 
 .whySection {
   background: #ffffff;
-  padding: clamp(64px, 7vw, 96px) 0;
+  padding: var(--section-pad) 0;
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -216,7 +216,7 @@
 }
 
 .sectionTitle {
-  font-size: clamp(30px, 3.6vw, 46px);
+  font-size: var(--heading-size);
   font-weight: 500;
   color: var(--color-navy);
   letter-spacing: -0.025em;
@@ -234,7 +234,7 @@
   margin-top: 40px;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
+  gap: var(--card-gap);
 }
 
 .whyCard {
@@ -286,6 +286,7 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  isolation: isolate;
 }
 
 .founderGlowLeft {
@@ -406,14 +407,15 @@
 .founderBottom {
   position: relative;
   z-index: 6;
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) minmax(200px, 1.2fr) minmax(160px, 1fr);
+  column-gap: clamp(16px, 3vw, 40px);
   align-items: flex-end;
-  gap: 32px;
   padding: clamp(72px, 8vw, 130px) 0 clamp(28px, 3.6vw, 48px);
 }
 
 .founderIdentity {
+  grid-column: 1;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -438,6 +440,7 @@
 }
 
 .founderBioCol {
+  grid-column: 3;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -459,7 +462,7 @@
   width: 100%;
   background: var(--color-navy);
   color: #ffffff;
-  padding: clamp(68px, 7.5vw, 108px) 0;
+  padding: var(--section-pad) 0;
 }
 
 .navyHead {
@@ -491,7 +494,7 @@
 .showcaseSection {
   width: 100%;
   background: linear-gradient(180deg, #ffffff 0%, #f3f8fb 100%);
-  padding: clamp(68px, 7.5vw, 108px) 0;
+  padding: var(--section-pad) 0;
 }
 
 .showcaseHead {
@@ -506,7 +509,7 @@
 .showcaseGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
+  gap: var(--card-gap);
 }
 
 .projectCard {
@@ -541,7 +544,7 @@
 }
 
 .projectCard:hover .projectImg {
-  transform: scale(1.03);
+  transform: scale(1.05);
 }
 
 .projectRera {
@@ -552,7 +555,7 @@
   border-radius: 999px;
   background: rgba(7, 21, 37, 0.82);
   color: #fff;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.04em;
 }
@@ -607,6 +610,14 @@
   color: var(--color-navy);
 }
 
+.projectFooter span:last-child {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.projectCard:hover .projectFooter span:last-child {
+  transform: translateX(4px);
+}
+
 /* ===========================
    More Verified Projects Row
    =========================== */
@@ -615,7 +626,7 @@
   margin-top: 22px;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 22px;
+  gap: var(--card-gap);
 }
 
 .moreCard {
@@ -710,7 +721,7 @@
   width: 100%;
   background: #0a1b2e;
   color: #ffffff;
-  padding: clamp(68px, 7.5vw, 100px) 0;
+  padding: var(--section-pad) 0;
 }
 
 .closing {
@@ -722,6 +733,7 @@
   justify-content: center;
   background: var(--color-navy);
   overflow: hidden;
+  isolation: isolate;
 }
 
 .closingPhoto {
@@ -773,7 +785,7 @@
   align-items: center;
   text-align: center;
   gap: 18px;
-  padding: clamp(64px, 7vw, 96px) clamp(20px, 4vw, 48px);
+  padding: var(--section-pad) var(--gutter);
 }
 
 .closingEyebrow {
@@ -965,8 +977,9 @@
   }
 
   .founderBottom {
+    grid-template-columns: minmax(120px, 1fr) minmax(140px, 1fr) minmax(120px, 1fr);
+    column-gap: 16px;
     padding: 40px 0 32px;
-    gap: 24px;
   }
 
   .founderBioCol {
@@ -978,7 +991,7 @@
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 860px) {
   .navLinks {
     display: none;
   }
@@ -1029,7 +1042,7 @@
     justify-content: center;
     text-align: center;
     padding: 8px 10px;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 500;
     line-height: 1.25;
     white-space: normal;
@@ -1062,8 +1075,11 @@
     opacity: 0.88;
   }
 
-  .founderPhoto {
+  .founderPhotoWrap {
     order: 3;
+  }
+
+  .founderPhoto {
     position: relative;
     bottom: auto;
     left: auto;
@@ -1079,6 +1095,7 @@
   .founderBottom {
     order: 4;
     width: 100%;
+    display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
@@ -1111,7 +1128,7 @@
   }
 
   .founderRole {
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.14em;
     color: #3d637b;
@@ -1130,11 +1147,40 @@
     color: #2c4052;
   }
 
-  .whyGrid,
-  .showcaseGrid,
-  .moreGrid,
   .footerGrid {
     grid-template-columns: 1fr;
+  }
+
+  /* Horizontal swipe with snap instead of a stacked grid */
+  .whyGrid,
+  .showcaseGrid,
+  .moreGrid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin: 0 calc(var(--gutter) * -1);
+    padding: 2px var(--gutter) 10px;
+  }
+
+  .whyGrid::-webkit-scrollbar,
+  .showcaseGrid::-webkit-scrollbar,
+  .moreGrid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .whyGrid > *,
+  .showcaseGrid > * {
+    scroll-snap-align: start;
+    flex: 0 0 82%;
+    max-width: 82%;
+  }
+
+  .moreGrid > * {
+    scroll-snap-align: start;
+    flex: 0 0 88%;
+    max-width: 88%;
   }
 
   .moreCard {

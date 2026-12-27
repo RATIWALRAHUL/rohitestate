@@ -1,0 +1,201 @@
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(24px, 4vw, 44px) clamp(20px, 4vw, 48px);
+  background: linear-gradient(180deg, #dceaf2 0%, #e9f1f6 52%, #d5e4ee 100%);
+  overflow: hidden;
+  color: var(--color-navy);
+}
+
+/* Soft editorial light auras echoing the Founder section */
+.auraLeft {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 58% 58% at 10% 90%,
+    rgba(248, 233, 168, 0.52) 0%,
+    rgba(248, 233, 168, 0) 70%
+  );
+  pointer-events: none;
+}
+
+.auraRight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 55% 55% at 92% 18%,
+    rgba(198, 220, 232, 0.72) 0%,
+    rgba(255, 255, 255, 0) 72%
+  );
+  pointer-events: none;
+}
+
+/* Oversized translucent LAND watermark echoing the Hero section */
+.watermark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -48%);
+  font-family: var(--font-heading);
+  font-size: clamp(110px, 23vw, 310px);
+  font-weight: 800;
+  line-height: 0.78;
+  letter-spacing: 0.03em;
+  color: rgba(255, 255, 255, 0.58);
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+  animation: wordDrift 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.topBar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #35566e;
+}
+
+.dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-navy);
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+.center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+}
+
+.logo {
+  height: clamp(54px, 6.5vw, 72px);
+  width: auto;
+  display: block;
+  object-fit: contain;
+  filter: brightness(0) saturate(100%) opacity(0.92);
+  animation: logoSettle 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ruleWrap {
+  position: relative;
+  width: min(260px, 64vw);
+  height: 1px;
+  background: rgba(7, 21, 37, 0.14);
+  overflow: hidden;
+}
+
+.ruleSweep {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 44%;
+  background: linear-gradient(
+    90deg,
+    rgba(7, 21, 37, 0) 0%,
+    var(--color-navy) 55%,
+    #3d637b 100%
+  );
+  animation: sweep 1.35s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+
+.caption {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: #243b4f;
+  opacity: 0.88;
+}
+
+.bottomBar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(7, 21, 37, 0.1);
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #3d566b;
+}
+
+@keyframes logoSettle {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes wordDrift {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -44%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -48%);
+  }
+}
+
+@keyframes sweep {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .watermark,
+  .logo,
+  .ruleSweep {
+    animation: none;
+  }
+  .ruleSweep {
+    width: 100%;
+    opacity: 0.45;
+  }
+}
+
+@media (max-width: 640px) {
+  .topBar {
+    font-size: 10px;
+  }
+
+  .bottomBar {
+    justify-content: center;
+    text-align: center;
+    font-size: 10px;
+  }
+}

@@ -2,6 +2,7 @@
 
 import type { ReactNode, MouseEvent } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
+import { DURATION, EASE } from "@/components/motion/tokens";
 
 export function Pill({
   href,
@@ -41,8 +42,8 @@ export function Pill({
       <motion.span
         className="pill-arrow"
         aria-hidden
-        whileHover={{ x: 3 }}
-        transition={{ type: "spring", stiffness: 400, damping: 15 }}
+        whileHover={{ x: 4 }}
+        transition={{ duration: DURATION.hover, ease: EASE }}
       >
         <svg
           width="14"

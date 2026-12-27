@@ -39,6 +39,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${plusJakarta.variable} ${dmSans.variable}`}
     >
       <body>
+        <noscript>
+          <style>{`[data-anim]{opacity:1 !important;transform:none !important;filter:none !important;clip-path:none !important;}`}</style>
+        </noscript>
         <MotionConfig reducedMotion="user">
           <SmoothScroll>
             <PageTransition>{children}</PageTransition>

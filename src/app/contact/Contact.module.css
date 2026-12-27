@@ -8,7 +8,7 @@
   width: 100%;
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 0 clamp(20px, 4vw, 48px);
+  padding: 0 var(--gutter);
 }
 
 .hero {
@@ -81,7 +81,7 @@
 }
 
 .mainSection {
-  padding: clamp(52px, 6vw, 84px) 0;
+  padding: var(--section-pad) 0;
   background: linear-gradient(180deg, #f5f9fc 0%, #ffffff 60%);
 }
 
@@ -130,7 +130,7 @@
 
 .infoLabel {
   font-family: var(--font-heading);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;

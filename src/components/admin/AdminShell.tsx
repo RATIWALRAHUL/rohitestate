@@ -27,6 +27,7 @@ export function AdminShell({
   const pathname = usePathname();
   const router = useRouter();
   const [loggingOut, setLoggingOut] = useState(false);
+  const [navOpen, setNavOpen] = useState(false);
 
   const handleLogout = useCallback(async () => {
     setLoggingOut(true);
@@ -41,7 +42,29 @@ export function AdminShell({
 
   return (
     <div className={styles.shell}>
-      <aside className={styles.sidebar}>
+      <header className={styles.mobileTopBar}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- brand logo */}
+        <img src="/images/logo-light.png" alt="PlotInNaviMumbai" className={styles.mobileLogo} />
+        <button
+          type="button"
+          className={styles.mobileToggle}
+          aria-label={navOpen ? "Close admin menu" : "Open admin menu"}
+          aria-expanded={navOpen}
+          onClick={() => setNavOpen((v) => !v)}
+        >
+          {navOpen ? "✕" : "☰"}
+        </button>
+      </header>
+
+      {navOpen && (
+        <div
+          className={styles.backdrop}
+          onClick={() => setNavOpen(false)}
+          aria-hidden
+        />
+      )}
+
+      <aside className={`${styles.sidebar} ${navOpen ? styles.sidebarOpen : ""}`}>
         <div className={styles.brand}>
           {/* eslint-disable-next-line @next/next/no-img-element -- brand logo */}
           <img
@@ -62,6 +85,7 @@ export function AdminShell({
               <Link
                 key={item.href}
                 href={item.href}
+                onClick={() => setNavOpen(false)}
                 className={`${styles.navLink} ${active ? styles.navActive : ""}`}
               >
                 {item.label}

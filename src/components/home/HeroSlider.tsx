@@ -1,7 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { motion, useScroll, useTransform, type Variants } from "framer-motion";
 import { Pill } from "@/components/ui/Pill";
+import { useIsDesktop } from "@/components/motion/useIsDesktop";
+import { DURATION, EASE } from "@/components/motion/tokens";
 import styles from "./HeroSlider.module.css";
 
 const SLIDES = [
@@ -25,8 +28,21 @@ const SLIDES = [
   },
 ];
 
+const lineVariants: Variants = {
+  hidden: { opacity: 0, y: 24 },
+  visible: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: DURATION.reveal, delay: 0.1 + i * 0.08, ease: EASE },
+  }),
+};
+
 export function HeroSlider() {
   const [active, setActive] = useState(0);
+  const heroRef = useRef<HTMLElement>(null);
+  const isDesktop = useIsDesktop();
+  const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
+  const landY = useTransform(scrollYProgress, [0, 1], isDesktop ? [0, 60] : [0, 0]);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -36,7 +52,7 @@ export function HeroSlider() {
   }, []);
 
   return (
-    <section id="top" className={styles.hero}>
+    <section id="top" ref={heroRef} className={styles.hero}>
       {/* Layer 0: Full background photos */}
       {SLIDES.map((slide, idx) => (
         <div
@@ -52,10 +68,10 @@ export function HeroSlider() {
       {/* Layer 1: Subtle sky readability wash */}
       <div className={styles.skyVeil} aria-hidden />
 
-      {/* Layer 2: Giant LAND wordmark behind the real mountain ridge */}
-      <p aria-hidden className={styles.bigWord}>
+      {/* Layer 2: Giant LAND wordmark behind the real mountain ridge (desktop: light scroll parallax) */}
+      <motion.p aria-hidden className={styles.bigWord} style={{ y: landY }}>
         LAND
-      </p>
+      </motion.p>
 
       {/* Layer 3: Transparent-sky foreground cutouts */}
       {SLIDES.map((slide, idx) => (
@@ -79,9 +95,26 @@ export function HeroSlider() {
           Independent Plot Advisory · Navi Mumbai
         </p>
         <h1 className={styles.title}>
-          Build your dream home
-          <br />
-          on your own land in <span className={styles.titleAccent}>Navi Mumbai.</span>
+          <motion.span
+            data-anim
+            custom={0}
+            initial="hidden"
+            animate="visible"
+            variants={lineVariants}
+            style={{ display: "block" }}
+          >
+            Build your dream home
+          </motion.span>
+          <motion.span
+            data-anim
+            custom={1}
+            initial="hidden"
+            animate="visible"
+            variants={lineVariants}
+            style={{ display: "block" }}
+          >
+            on your own land in <span className={styles.titleAccent}>Navi Mumbai.</span>
+          </motion.span>
         </h1>
         <p className={styles.desc}>
           Straight guidance across Ulwe, Kharghar, Panvel, Taloja and Dronagiri — with paperwork

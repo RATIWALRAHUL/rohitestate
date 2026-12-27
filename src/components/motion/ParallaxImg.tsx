@@ -2,21 +2,37 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import { useIsDesktop } from "./useIsDesktop";
+import { DURATION, EASE } from "./tokens";
 
 export function ParallaxImg({
   src,
   alt,
   className,
+  wrapClassName,
   range = 40,
 }: {
   src: string;
   alt: string;
   className?: string;
+  wrapClassName?: string;
   range?: number;
 }) {
   const ref = useRef<HTMLImageElement>(null);
+  const isDesktop = useIsDesktop();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], [-range, range]);
+  const y = useTransform(scrollYProgress, [0, 1], isDesktop ? [-range, range] : [0, 0]);
 
-  return <motion.img ref={ref} src={src} alt={alt} className={className} style={{ y }} />;
+  return (
+    <motion.div
+      data-anim
+      className={wrapClassName}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: DURATION.reveal, ease: EASE }}
+    >
+      <motion.img ref={ref} src={src} alt={alt} className={className} style={{ y }} />
+    </motion.div>
+  );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Pill } from "@/components/ui/Pill";
 import styles from "./SmartHeader.module.css";
 
@@ -40,13 +40,21 @@ export function SmartHeader() {
   const stopTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastY = useRef(0);
 
+  // Seed real scroll position before first paint, so a browser-restored scroll
+  // offset (common on mobile reload) doesn't flash "hidden" then "glass" over content.
+  useLayoutEffect(() => {
+    const y = window.scrollY;
+    lastY.current = y;
+    if (y >= 40) setMode("glass");
+  }, []);
+
   useEffect(() => {
     const onScroll = () => {
       if (mobileOpen) return;
       const y = window.scrollY;
       if (stopTimer.current) clearTimeout(stopTimer.current);
 
-      if (y < 48) {
+      if (y < 40) {
         setMode("top");
         lastY.current = y;
         return;
@@ -60,7 +68,7 @@ export function SmartHeader() {
       }
 
       stopTimer.current = setTimeout(() => {
-        if (window.scrollY >= 48) {
+        if (window.scrollY >= 40) {
           setMode("glass");
         }
       }, 190);

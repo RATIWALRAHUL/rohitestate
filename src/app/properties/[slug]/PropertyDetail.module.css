@@ -8,7 +8,7 @@
   width: 100%;
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 0 clamp(20px, 4vw, 48px);
+  padding: 0 var(--gutter);
 }
 
 /* ===========================
@@ -186,7 +186,7 @@
 
 .specLabel {
   font-family: var(--font-heading);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -206,18 +206,18 @@
    =========================== */
 
 .section {
-  padding: clamp(56px, 6.5vw, 88px) 0;
+  padding: var(--section-pad) 0;
 }
 
 .sectionLight {
   background: #f5f9fc;
-  padding: clamp(56px, 6.5vw, 88px) 0;
+  padding: var(--section-pad) 0;
 }
 
 .sectionNavy {
   background: var(--color-navy);
   color: #ffffff;
-  padding: clamp(56px, 6.5vw, 88px) 0;
+  padding: var(--section-pad) 0;
 }
 
 .eyebrowDark {

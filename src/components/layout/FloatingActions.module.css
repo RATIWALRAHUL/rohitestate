@@ -12,9 +12,9 @@
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  min-height: 48px;
-  padding: 0 18px;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
   border-radius: 999px;
   font-family: var(--font-heading);
   font-size: 13.5px;
@@ -53,14 +53,25 @@
 }
 
 @media (max-width: 640px) {
+  .wrap {
+    right: 12px;
+    bottom: 12px;
+    gap: 8px;
+  }
+
   .label {
     display: none;
   }
 
   .btn {
-    width: 50px;
-    height: 50px;
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
     padding: 0;
     justify-content: center;
+  }
+
+  .pulseRing {
+    inset: -4px;
   }
 }

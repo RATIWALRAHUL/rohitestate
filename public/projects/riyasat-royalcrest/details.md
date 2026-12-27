@@ -9,7 +9,7 @@
 - **Theme:** European Elegance Theme
 - **Location:** Vavandhal (Wavandhal), Old Mumbai-Pune Highway, Near Panvel, Tal. Khalapur, Dist. Raigad - 410206
 - **Units:** Luxury residential plots & shopping plaza (note: source page FAQ duplicates Sankalp text)
-- **Plot Sizes:** 1,200–3,500 sq. ft. (per PlotInNaviMumbai)
+- **Plot Sizes:** 1,200–3,500 sq. ft.
 - **Roads:** Wide internal township roads
 - **Source URL:** https://www.riyasatinfra.com/projects/navi-mumbai/ongoing/riyasat-royalcrest
 - **Images Folder:** `projects/riyasat-royalcrest/images` (17 real images)

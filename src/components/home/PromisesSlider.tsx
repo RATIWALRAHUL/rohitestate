@@ -1,5 +1,6 @@
 "use client";
 
+import { motion, type PanInfo } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import styles from "./PromisesSlider.module.css";
 
@@ -77,7 +78,6 @@ export function PromisesSlider() {
   const wrapRef = useRef<HTMLDivElement>(null);
   const n = PROMISES.length;
   const current = PROMISES[i];
-  const progress = ((i + 1) / n) * 100;
 
   useEffect(() => {
     const el = wrapRef.current;
@@ -98,12 +98,27 @@ export function PromisesSlider() {
     return () => clearInterval(id);
   }, [paused, inView, n]);
 
+  function handleDragEnd(_event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) {
+    const threshold = 60;
+    if (info.offset.x < -threshold || info.velocity.x < -400) {
+      setI((v) => (v + 1) % n);
+    } else if (info.offset.x > threshold || info.velocity.x > 400) {
+      setI((v) => (v + n - 1) % n);
+    }
+  }
+
   return (
-    <div
+    <motion.div
       ref={wrapRef}
       className={styles.grid}
+      drag="x"
+      dragConstraints={{ left: 0, right: 0 }}
+      dragElastic={0.12}
+      onDragEnd={handleDragEnd}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
     >
       {/* Left photo stack (smooth cross-fade) */}
       <div className={styles.photoFrameLeft}>
@@ -130,7 +145,10 @@ export function PromisesSlider() {
         </div>
         <div className={styles.footer}>
           <div className={styles.progressTrack} aria-hidden>
-            <div className={styles.progressFill} style={{ width: `${progress}%` }} />
+            <div
+              key={i}
+              className={`${styles.progressFill} ${paused ? styles.progressFillPaused : ""}`}
+            />
           </div>
           <div className={styles.controls}>
             <button
@@ -185,6 +203,6 @@ export function PromisesSlider() {
           />
         ))}
       </div>
-    </div>
+    </motion.div>
   );
 }

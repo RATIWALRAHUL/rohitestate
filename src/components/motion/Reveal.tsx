@@ -2,6 +2,7 @@
 
 import { motion, type Variants } from "framer-motion";
 import type { ReactNode } from "react";
+import { DURATION, EASE } from "./tokens";
 
 const OFFSETS: Record<"up" | "left" | "right", { x: number; y: number }> = {
   up: { x: 0, y: 24 },
@@ -15,12 +16,14 @@ export function Reveal({
   direction = "up",
   type = "fade",
   className,
+  ariaHidden,
 }: {
   children: ReactNode;
   delay?: number;
   direction?: "up" | "left" | "right";
   type?: "fade" | "scale";
   className?: string;
+  ariaHidden?: boolean;
 }) {
   const offset = OFFSETS[direction];
 
@@ -35,18 +38,19 @@ export function Reveal({
           },
         }
       : {
-          hidden: { opacity: 0, x: offset.x, y: offset.y, filter: "blur(6px)" },
+          hidden: { opacity: 0, x: offset.x, y: offset.y },
           visible: {
             opacity: 1,
             x: 0,
             y: 0,
-            filter: "blur(0px)",
-            transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] },
+            transition: { duration: DURATION.reveal, delay, ease: EASE },
           },
         };
 
   return (
     <motion.div
+      data-anim
+      aria-hidden={ariaHidden}
       className={className}
       initial="hidden"
       whileInView="visible"

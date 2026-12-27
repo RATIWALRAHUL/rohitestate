@@ -10,6 +10,7 @@ import { FloatingActions } from "@/components/layout/FloatingActions";
 import { Reveal } from "@/components/motion/Reveal";
 import { ParallaxImg } from "@/components/motion/ParallaxImg";
 import { ScrollWord } from "@/components/motion/ScrollWord";
+import { ClipReveal } from "@/components/motion/ClipReveal";
 import { PinIcon } from "@/components/ui/icons";
 import { CONTACT, pageMetadata } from "@/lib/seo";
 import styles from "./Home.module.css";
@@ -123,7 +124,7 @@ export default function HomePage() {
                 Documents checked before site visits
               </span>
             </Reveal>
-            <Reveal direction="right" delay={0.1} className={styles.founderPillsRight}>
+            <Reveal direction="right" delay={0.08} className={styles.founderPillsRight}>
               <span className={styles.founderPill}>Deep knowledge of Navi Mumbai nodes</span>
               <span className={`${styles.founderPill} ${styles.founderPillIndentRight}`}>
                 Fully transparent, no-pressure guidance
@@ -133,12 +134,12 @@ export default function HomePage() {
 
           {/* Center cutout portrait anchored flush to section bottom */}
           <div className={styles.founderStage}>
-            <span aria-hidden className={styles.founderWordLeft}>
+            <Reveal ariaHidden direction="left" className={styles.founderWordLeft}>
               Hello.
-            </span>
-            <span aria-hidden className={styles.founderWordRight}>
+            </Reveal>
+            <Reveal ariaHidden direction="right" delay={0.08} className={styles.founderWordRight}>
               there
-            </span>
+            </Reveal>
           </div>
 
           {/* Bottom row: Name left + Bio & CTA right (crisp above glows) */}
@@ -169,6 +170,7 @@ export default function HomePage() {
           src="/images/rohit-cutout.png"
           alt="Rohit Kumawat, Founder and Land Advisor"
           className={styles.founderPhoto}
+          wrapClassName={styles.founderPhotoWrap}
         />
       </section>
 
@@ -208,8 +210,12 @@ export default function HomePage() {
               <Reveal key={t.name} delay={idx * 0.08}>
                 <Link href={`/properties/${t.slug}`} className={styles.projectCard}>
                   <div className={styles.projectImgWrap}>
-                    {/* eslint-disable-next-line @next/next/no-img-element -- responsive cover card image */}
-                    <img src={t.image} alt={t.alt} className={styles.projectImg} />
+                    <ClipReveal
+                      src={t.image}
+                      alt={t.alt}
+                      className={styles.projectImg}
+                      delay={idx * 0.08}
+                    />
                     <span className={styles.projectRera}>RERA: {t.rera}</span>
                   </div>
                   <div className={styles.projectBody}>
@@ -233,8 +239,7 @@ export default function HomePage() {
             {MORE_TOWNSHIPS.map((t, idx) => (
               <Reveal key={t.name} delay={idx * 0.08} direction={idx % 2 === 0 ? "left" : "right"}>
                 <Link href={`/properties/${t.slug}`} className={styles.moreCard}>
-                  {/* eslint-disable-next-line @next/next/no-img-element -- secondary project thumbnail */}
-                  <img src={t.image} alt={t.alt} className={styles.moreImg} />
+                  <ClipReveal src={t.image} alt={t.alt} className={styles.moreImg} delay={idx * 0.08} />
                   <div className={styles.moreBody}>
                     <h3 className={styles.whyCardTitle}>{t.name}</h3>
                     <p className={styles.projectLoc}>

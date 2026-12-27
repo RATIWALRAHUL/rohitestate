@@ -3,6 +3,8 @@ import { connectDB } from "@/lib/db/connect";
 import { Inquiry, INQUIRY_STATUSES } from "@/lib/db/models/Inquiry";
 import { requireAdminApi } from "@/lib/auth";
 import { notifyLeadOnWhatsApp } from "@/lib/whatsapp";
+import { validateInquiry } from "@/lib/validateInquiry";
+import { isRateLimited } from "@/lib/rateLimit";
 
 function isDbConfigured() {
   const uri = process.env.MONGODB_URI ?? "";
@@ -58,7 +60,22 @@ export async function GET(req: Request) {
 
 export async function POST(req: Request) {
   try {
+    const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
+    if (isRateLimited(`inquiry:${ip}`)) {
+      return NextResponse.json(
+        { error: "Too many requests. Please try again in a few minutes." },
+        { status: 429 }
+      );
+    }
+
     const body = await req.json();
+
+    // Honeypot: real visitors never see or fill this field. Bots that do get a
+    // fake success so they don't learn it was a trap.
+    if (String(body?.company ?? "").trim()) {
+      return NextResponse.json({ saved: true }, { status: 201 });
+    }
+
     const name = String(body?.name ?? "").trim();
     const phone = String(body?.phone ?? "").trim();
 
@@ -67,6 +84,16 @@ export async function POST(req: Request) {
         { error: "Name and phone number are required." },
         { status: 400 }
       );
+    }
+
+    const validationError = validateInquiry({
+      name,
+      phone,
+      visitDate: body?.visitDate ? String(body.visitDate) : undefined,
+      message: body?.message ? String(body.message) : undefined,
+    });
+    if (validationError) {
+      return NextResponse.json({ error: validationError }, { status: 400 });
     }
 
     if (!isDbConfigured()) {

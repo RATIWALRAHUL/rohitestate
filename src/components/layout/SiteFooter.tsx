@@ -59,16 +59,9 @@ export function SiteFooter() {
           </Reveal>
 
           <Reveal delay={0.24} className={styles.col}>
-            <p className={styles.colTitle}>Key Nodes &amp; Legal</p>
-            <div className={styles.nodes}>
-              <span>Ulwe</span>
-              <span>Kharghar</span>
-              <span>Panvel</span>
-              <span>Taloja</span>
-              <span>Dronagiri</span>
-            </div>
-            <Link href="/contact">Privacy Policy</Link>
-            <Link href="/contact">Terms of Service</Link>
+            <p className={styles.colTitle}>Legal</p>
+            <Link href="/privacy-policy">Privacy Policy</Link>
+            <Link href="/terms-of-service">Terms of Service</Link>
             <p className={styles.disclaimer}>
               Prices, availability and approvals are subject to change. Informational
               guidance only.

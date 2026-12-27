@@ -2,15 +2,16 @@
 
 import { useState, type FormEvent } from "react";
 import { CONTACT } from "@/lib/seo";
+import { validateInquiry } from "@/lib/validateInquiry";
 import styles from "./ContactForm.module.css";
 
 const PROJECTS = [
   "Not sure yet — need guidance",
-  "The Riyasat Sankalp (Nadhal, Khalapur)",
-  "Sankalp Meadows (Nadhal, Khalapur)",
-  "Riyasat Bliss (Mohape, Panvel)",
-  "Riyasat Montera (Ambivali, Khalapur)",
-  "Riyasat Royalcrest (Wavandhal, Panvel)",
+  "The Riyasat Sankalp",
+  "Sankalp Meadows",
+  "Riyasat Bliss",
+  "Riyasat Montera",
+  "Riyasat Royalcrest",
 ];
 
 const NODES = ["Panvel", "Ulwe", "Kharghar", "Taloja", "Dronagiri", "Any node"];
@@ -22,6 +23,7 @@ export function ContactForm() {
   const [project, setProject] = useState(PROJECTS[0]);
   const [visitDate, setVisitDate] = useState("");
   const [message, setMessage] = useState("");
+  const [company, setCompany] = useState(""); // honeypot — never shown to real users
   const [submitted, setSubmitted] = useState(false);
 
   const [saving, setSaving] = useState(false);
@@ -30,6 +32,14 @@ export function ContactForm() {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (saving) return; // guard against double-submit beyond the disabled button
+
+    const validationError = validateInquiry({ name, phone, visitDate, message });
+    if (validationError) {
+      setFormError(validationError);
+      return;
+    }
+
     setSaving(true);
     setFormError(null);
 
@@ -44,6 +54,7 @@ export function ContactForm() {
           project,
           visitDate,
           message,
+          company,
           source: "contact-page",
         }),
       });
@@ -118,6 +129,17 @@ export function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className={styles.form}>
+      <input
+        type="text"
+        name="company"
+        value={company}
+        onChange={(e) => setCompany(e.target.value)}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }}
+      />
+
       <div className={styles.formHead}>
         <h2 className={styles.formTitle}>Book a Guided Site Visit</h2>
         <p className={styles.formSub}>

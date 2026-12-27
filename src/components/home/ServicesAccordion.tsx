@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import { EASE } from "@/components/motion/tokens";
 import styles from "./ServicesAccordion.module.css";
 
 const SERVICES = [
@@ -34,6 +35,7 @@ const SERVICES = [
 export function ServicesAccordion() {
   const [open, setOpen] = useState(0);
   const [inView, setInView] = useState(false);
+  const [paused, setPaused] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -48,15 +50,22 @@ export function ServicesAccordion() {
   }, []);
 
   useEffect(() => {
-    if (!inView) return;
+    if (paused || !inView) return;
     const id = setInterval(() => {
       setOpen((prev) => (prev + 1) % SERVICES.length);
     }, 4200);
     return () => clearInterval(id);
-  }, [inView]);
+  }, [paused, inView]);
 
   return (
-    <div ref={wrapRef} className={styles.list}>
+    <div
+      ref={wrapRef}
+      className={styles.list}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
       {SERVICES.map((service, i) => {
         const isOpen = open === i;
         return (
@@ -86,7 +95,7 @@ export function ServicesAccordion() {
                     initial={{ opacity: 0, y: -6 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.25 }}
+                    transition={{ duration: 0.25, ease: EASE }}
                   >
                     {service.text}
                   </motion.span>
@@ -104,11 +113,17 @@ export function ServicesAccordion() {
                   initial={{ opacity: 0, scale: 0.92 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.92 }}
-                  transition={{ duration: 0.25 }}
+                  transition={{ duration: 0.25, ease: EASE }}
                 />
               )}
             </AnimatePresence>
-            {isOpen && inView && <span key={open} className={styles.progressBar} aria-hidden />}
+            {isOpen && inView && (
+              <span
+                key={open}
+                className={`${styles.progressBar} ${paused ? styles.progressBarPaused : ""}`}
+                aria-hidden
+              />
+            )}
           </motion.button>
         );
       })}

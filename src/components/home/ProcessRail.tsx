@@ -1,7 +1,9 @@
 "use client";
 
+import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { Reveal } from "@/components/motion/Reveal";
+import { EASE } from "@/components/motion/tokens";
 import styles from "./ProcessRail.module.css";
 
 const STEPS = [
@@ -46,6 +48,7 @@ const STEPS = [
 export function ProcessRail() {
   const [open, setOpen] = useState(0);
   const [inView, setInView] = useState(false);
+  const [paused, setPaused] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -60,19 +63,26 @@ export function ProcessRail() {
   }, []);
 
   useEffect(() => {
-    if (!inView) return;
+    if (paused || !inView) return;
     const id = setInterval(() => {
       setOpen((prev) => (prev + 1) % STEPS.length);
     }, 4200);
     return () => clearInterval(id);
-  }, [inView]);
+  }, [paused, inView]);
 
   return (
-    <div ref={wrapRef} className={styles.list}>
+    <div
+      ref={wrapRef}
+      className={styles.list}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
       {STEPS.map((step, i) => {
         const isOpen = open === i;
         return (
-          <Reveal key={step.name} delay={i * 0.06}>
+          <Reveal key={step.name} delay={i * 0.08}>
             <button
               type="button"
               aria-expanded={isOpen}
@@ -91,15 +101,28 @@ export function ProcessRail() {
                 <span className={styles.name}>{step.name}</span>
                 {isOpen && <span className={styles.text}>{step.text}</span>}
               </span>
-              {isOpen && (
-                // eslint-disable-next-line @next/next/no-img-element -- crisp inline photo inside active accordion row
-                <img
-                  src={step.image}
-                  alt={step.alt}
-                  className={styles.photo}
+              <AnimatePresence initial={false}>
+                {isOpen && (
+                  // eslint-disable-next-line @next/next/no-img-element -- crisp inline photo inside active accordion row
+                  <motion.img
+                    key="photo"
+                    src={step.image}
+                    alt={step.alt}
+                    className={styles.photo}
+                    initial={{ opacity: 0, scale: 0.92 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.92 }}
+                    transition={{ duration: 0.25, ease: EASE }}
+                  />
+                )}
+              </AnimatePresence>
+              {isOpen && inView && (
+                <span
+                  key={open}
+                  className={`${styles.progressBar} ${paused ? styles.progressBarPaused : ""}`}
+                  aria-hidden
                 />
               )}
-              {isOpen && inView && <span key={open} className={styles.progressBar} aria-hidden />}
             </button>
           </Reveal>
         );

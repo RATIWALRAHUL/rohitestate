@@ -8,7 +8,7 @@
   width: 100%;
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 0 clamp(20px, 4vw, 48px);
+  padding: 0 var(--gutter);
 }
 
 .hero {
@@ -87,7 +87,7 @@
 }
 
 .section {
-  padding: clamp(56px, 6.5vw, 88px) 0;
+  padding: var(--section-pad) 0;
 }
 
 .eyebrowDark {
@@ -101,7 +101,7 @@
 }
 
 .sectionTitle {
-  font-size: clamp(28px, 3.6vw, 46px);
+  font-size: var(--heading-size);
   font-weight: 600;
   color: var(--color-navy);
   letter-spacing: -0.025em;
@@ -154,7 +154,7 @@
 .nodesSection {
   background: var(--color-navy);
   color: #ffffff;
-  padding: clamp(56px, 6.5vw, 88px) 0;
+  padding: var(--section-pad) 0;
 }
 
 .nodesGrid {

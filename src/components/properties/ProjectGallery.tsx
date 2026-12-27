@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, type PanInfo } from "framer-motion";
 import { useEffect, useState } from "react";
 import { Reveal } from "@/components/motion/Reveal";
 import styles from "./ProjectGallery.module.css";
@@ -14,16 +14,30 @@ export function ProjectGallery({
 }) {
   const [active, setActive] = useState<number | null>(null);
 
+  function goPrev() {
+    setActive((idx) => (idx === null ? null : (idx + images.length - 1) % images.length));
+  }
+
+  function goNext() {
+    setActive((idx) => (idx === null ? null : (idx + 1) % images.length));
+  }
+
+  function handleDragEnd(_event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) {
+    const threshold = 60;
+    if (info.offset.x < -threshold || info.velocity.x < -400) goNext();
+    else if (info.offset.x > threshold || info.velocity.x > 400) goPrev();
+  }
+
   useEffect(() => {
     if (active === null) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setActive(null);
-      if (e.key === "ArrowRight") setActive((i) => (i === null ? null : (i + 1) % images.length));
-      if (e.key === "ArrowLeft")
-        setActive((i) => (i === null ? null : (i + images.length - 1) % images.length));
+      if (e.key === "ArrowRight") goNext();
+      if (e.key === "ArrowLeft") goPrev();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- goPrev/goNext are stable per render, keyed on active+images.length
   }, [active, images.length]);
 
   return (
@@ -71,7 +85,7 @@ export function ProjectGallery({
               aria-label="Previous image"
               onClick={(e) => {
                 e.stopPropagation();
-                setActive((active + images.length - 1) % images.length);
+                goPrev();
               }}
             >
               ←
@@ -83,6 +97,10 @@ export function ProjectGallery({
               alt={`${projectName} — full view ${active + 1}`}
               className={styles.lightboxImg}
               onClick={(e) => e.stopPropagation()}
+              drag="x"
+              dragConstraints={{ left: 0, right: 0 }}
+              dragElastic={0.2}
+              onDragEnd={handleDragEnd}
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.25 }}
@@ -93,7 +111,7 @@ export function ProjectGallery({
               aria-label="Next image"
               onClick={(e) => {
                 e.stopPropagation();
-                setActive((active + 1) % images.length);
+                goNext();
               }}
             >
               →

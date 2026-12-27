@@ -39,18 +39,24 @@
   position: absolute;
   left: 0;
   bottom: 0;
+  width: 100%;
   height: 3px;
+  transform-origin: left;
   background: #071525;
   opacity: 0.22;
   animation: stepFill 4.2s linear both;
 }
 
+.progressBarPaused {
+  animation-play-state: paused;
+}
+
 @keyframes stepFill {
   from {
-    width: 0%;
+    transform: scaleX(0);
   }
   to {
-    width: 100%;
+    transform: scaleX(1);
   }
 }
 

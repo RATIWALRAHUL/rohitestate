@@ -31,6 +31,8 @@ function isDbConfigured() {
 }
 
 export async function GET() {
+  const auth = await requireAdminApi();
+  if (auth.response) return auth.response;
   if (!isDbConfigured()) {
     return NextResponse.json({
       configured: false,

@@ -10,7 +10,7 @@ export function ScrollWord({ children, className }: { children: ReactNode; class
   const letterSpacing = useTransform(scrollYProgress, [0, 1], ["0.04em", "0.14em"]);
 
   return (
-    <motion.p aria-hidden ref={ref} className={className} style={{ opacity, letterSpacing }}>
+    <motion.p data-anim aria-hidden ref={ref} className={className} style={{ opacity, letterSpacing }}>
       {children}
     </motion.p>
   );
