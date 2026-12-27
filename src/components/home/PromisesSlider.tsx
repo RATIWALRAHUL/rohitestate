@@ -111,6 +111,7 @@ export function PromisesSlider() {
     <motion.div
       ref={wrapRef}
       className={styles.grid}
+      data-lenis-prevent
       drag="x"
       dragConstraints={{ left: 0, right: 0 }}
       dragElastic={0.12}

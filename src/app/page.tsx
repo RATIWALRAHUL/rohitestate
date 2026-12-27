@@ -205,7 +205,7 @@ export default function HomePage() {
             </Pill>
           </div>
 
-          <div className={styles.showcaseGrid}>
+          <div className={styles.showcaseGrid} data-lenis-prevent>
             {FEATURED_TOWNSHIPS.map((t, idx) => (
               <Reveal key={t.name} delay={idx * 0.08}>
                 <Link href={`/properties/${t.slug}`} className={styles.projectCard}>
@@ -235,7 +235,7 @@ export default function HomePage() {
             ))}
           </div>
 
-          <div className={styles.moreGrid}>
+          <div className={styles.moreGrid} data-lenis-prevent>
             {MORE_TOWNSHIPS.map((t, idx) => (
               <Reveal key={t.name} delay={idx * 0.08} direction={idx % 2 === 0 ? "left" : "right"}>
                 <Link href={`/properties/${t.slug}`} className={styles.moreCard}>
@@ -292,7 +292,7 @@ export default function HomePage() {
             Major infrastructure investments transforming Ulwe, Kharghar, Panvel, Taloja and
             Dronagiri into the MMR&apos;s strongest plotted-land corridor.
           </p>
-          <div className={styles.whyGrid}>
+          <div className={styles.whyGrid} data-lenis-prevent>
             {WHY_NAVI_MUMBAI.map((item, idx) => (
               <Reveal key={item.title} delay={idx * 0.08} className={styles.whyCard}>
                 {/* eslint-disable-next-line @next/next/no-img-element -- infrastructure card photo */}
