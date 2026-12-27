@@ -33,7 +33,7 @@ export function ClipReveal(
       viewport={{ once: true }}
       transition={{ duration: DURATION.reveal, delay, ease: EASE }}
     >
-      <Image src={src} alt={alt} sizes={sizes} {...dims} />
+      <Image src={src} alt={alt} sizes={sizes} className={className} {...dims} />
     </motion.div>
   );
 }

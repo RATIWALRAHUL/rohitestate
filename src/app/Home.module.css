@@ -1160,7 +1160,7 @@
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    margin: 0 calc(var(--gutter) * -1);
+    margin: 24px calc(var(--gutter) * -1) 0;
     padding: 2px var(--gutter) 10px;
   }
 
