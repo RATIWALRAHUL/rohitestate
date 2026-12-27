@@ -1,0 +1,275 @@
+.splitWrap {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Left column */
+
+.leftCol {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+
+.splitNav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 32px;
+  background: #fff;
+}
+
+.splitLogo {
+  font-weight: 700;
+  font-size: 1.125rem;
+  letter-spacing: 0.02em;
+}
+
+.splitNavLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.splitHero {
+  position: relative;
+  background: linear-gradient(180deg, #eaf2f7, var(--color-blue-grey));
+  padding: 36px 32px 0;
+  overflow: hidden;
+}
+
+.splitHeroTitle {
+  font-size: clamp(32px, 4vw, 48px);
+  max-width: 560px;
+}
+
+.splitHeroText {
+  margin-top: 16px;
+  font-size: 1rem;
+  color: #3c4a56;
+  max-width: 520px;
+}
+
+.splitHeroTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.splitHeroMedia {
+  position: relative;
+  margin-top: 28px;
+}
+
+.splitBigWord {
+  font-size: clamp(50px, 10vw, 140px);
+  line-height: 0.8;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: -0.04em;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  user-select: none;
+}
+
+.splitHeroPhoto {
+  margin-top: -36px;
+  position: relative;
+  width: 100%;
+}
+
+.splitHeroOverlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 18px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.splitHeroCaption {
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+}
+
+.splitFounder {
+  padding: 48px 32px 56px;
+  background: linear-gradient(180deg, #fff 40%, var(--color-sun));
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.founderHeading {
+  font-size: clamp(44px, 7vw, 76px);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--color-sky);
+  line-height: 1;
+}
+
+.founderMedia {
+  display: flex;
+  justify-content: center;
+}
+
+.founderPhoto {
+  width: min(100%, 340px);
+  aspect-ratio: 3/4;
+}
+
+.founderRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.founderName {
+  font-size: 1.75rem;
+}
+
+.founderTitle {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #4a5260;
+  margin-top: 4px;
+}
+
+.founderCopy {
+  max-width: 280px;
+  font-size: 0.9375rem;
+  border-top: 1px solid #c9c9b8;
+  padding-top: 14px;
+}
+
+.founderBadges {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+/* Right column */
+
+.rightCol {
+  display: flex;
+  flex-direction: column;
+}
+
+.guideSection {
+  background: #000;
+  color: #fff;
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.guideHeading {
+  font-size: clamp(28px, 3vw, 36px);
+}
+
+.showcase {
+  padding: 48px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  background: #fff;
+}
+
+.showcaseHeading {
+  font-size: clamp(26px, 3vw, 34px);
+}
+
+.showcaseGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.showcaseCard {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.showcasePhoto {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  display: block;
+}
+
+.showcaseInfo {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.showcaseName {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.showcaseLoc {
+  font-size: 0.8125rem;
+  color: #4a5260;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.trust {
+  background: var(--color-dusk);
+  color: #fff;
+  padding: 48px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.trustHeading {
+  font-size: clamp(26px, 3vw, 34px);
+}
+
+.trustPhoto {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+
+.trustQuoteMark {
+  font-size: 3.5rem;
+  line-height: 0.6;
+  color: #6b7580;
+}
+
+.trustQuoteText {
+  font-size: 1.25rem;
+  margin-top: 8px;
+}
+
+.trustAttribution {
+  margin-top: 16px;
+  font-size: 0.875rem;
+  color: #9aa3ad;
+}

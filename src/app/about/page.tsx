@@ -1,0 +1,149 @@
+import { SmartHeader } from "@/components/layout/SmartHeader";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { FloatingActions } from "@/components/layout/FloatingActions";
+import { ProcessRail } from "@/components/home/ProcessRail";
+import { PromisesSlider } from "@/components/home/PromisesSlider";
+import { Pill } from "@/components/ui/Pill";
+import { Reveal } from "@/components/motion/Reveal";
+import { CONTACT, pageMetadata } from "@/lib/seo";
+import styles from "./About.module.css";
+import homeStyles from "../Home.module.css";
+
+export const metadata = pageMetadata({
+  title: "About Rohit Kumawat — Independent Plot Advisor in Navi Mumbai",
+  description:
+    "Meet Rohit Kumawat, Founder of PlotInNaviMumbai.com (Riyasat Infra & Advisory). Honest, documentation-first land guidance across Ulwe, Kharghar, Panvel, Taloja and Dronagiri.",
+  path: "/about",
+});
+
+const PRINCIPLES = [
+  {
+    no: "01",
+    title: "Documents before site visits",
+    text: "Every plot's 7/12 extract, title history, NA status and MahaRERA registration are checked and explained before we ask you to visit.",
+  },
+  {
+    no: "02",
+    title: "Plain-language honesty",
+    text: "No jargon, no hidden terms, and no hiding trade-offs. If a location or listing has a drawback, you hear it upfront.",
+  },
+  {
+    no: "03",
+    title: "Zero sales pressure",
+    text: "A plot is one of a family's biggest decisions. You walk the site, ask every question, and decide strictly at your own pace.",
+  },
+];
+
+export default function AboutPage() {
+  return (
+    <div className={styles.page}>
+      <SmartHeader />
+
+      {/* Founder Hero */}
+      <section className={styles.hero}>
+        <p aria-hidden className={styles.heroBigWord}>
+          ABOUT
+        </p>
+        <div className={`${styles.container} ${styles.heroGrid}`}>
+          <Reveal direction="left" className={styles.heroCopy}>
+            <p className={styles.eyebrow}>
+              <span className={styles.eyebrowDot} aria-hidden />
+              Founder &amp; Lead Land Advisor
+            </p>
+            <h1 className={styles.title}>
+              I&apos;m Rohit Kumawat — helping families buy land with clarity.
+            </h1>
+            <p className={styles.sub}>
+              PlotInNaviMumbai.com (Riyasat Infra &amp; Advisory) was built to replace high-pressure
+              brokerage pitches with calm, documentation-first guidance across Ulwe, Kharghar,
+              Panvel, Taloja and Dronagiri.
+            </p>
+            <div className={styles.ctaRow}>
+              <Pill href={CONTACT.whatsapp}>Talk on WhatsApp</Pill>
+              <Pill href="/contact" className="pill-dark">
+                Book a Site Visit
+              </Pill>
+            </div>
+          </Reveal>
+
+          <Reveal direction="right" delay={0.1} className={styles.portraitWrap}>
+            {/* eslint-disable-next-line @next/next/no-img-element -- transparent PNG cutout */}
+            <img
+              src="/images/rohit-cutout.png"
+              alt="Rohit Kumawat, Founder and Land Advisor"
+              className={styles.portrait}
+            />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Advisory Philosophy */}
+      <section className={styles.section}>
+        <div className={styles.container}>
+          <p className={styles.eyebrowDark}>How We Think</p>
+          <h2 className={styles.sectionTitle}>Built around three honest principles</h2>
+          <div className={styles.valuesGrid}>
+            {PRINCIPLES.map((p, idx) => (
+              <Reveal key={p.no} delay={idx * 0.08} className={styles.valueCard}>
+                <span className={styles.valueNo}>/ {p.no}</span>
+                <h3 className={styles.valueTitle}>{p.title}</h3>
+                <p className={styles.valueText}>{p.text}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Process */}
+      <section className={styles.navySection}>
+        <div className={styles.container}>
+          <p className={styles.eyebrow} style={{ marginBottom: 10 }}>
+            Our Process
+          </p>
+          <h2 className={styles.sectionTitle} style={{ color: "#ffffff", marginBottom: 36 }}>
+            How we guide you forward
+          </h2>
+          <ProcessRail />
+        </div>
+      </section>
+
+      {/* Eight Promises */}
+      <section className={styles.section}>
+        <div className={styles.container}>
+          <p className={styles.eyebrowDark}>Our Commitment</p>
+          <h2 className={styles.sectionTitle} style={{ marginBottom: 40, maxWidth: 620 }}>
+            Promises for homeowners, buyers &amp; investors
+          </h2>
+          <PromisesSlider />
+        </div>
+      </section>
+
+      {/* Closing CTA */}
+      <section id="contact" className={homeStyles.closing}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- closing evening banner */}
+        <img
+          src="/images/trust-documents-visit.jpg"
+          alt="Rohit Kumawat reviewing land papers outdoors with a family"
+          className={homeStyles.closingPhoto}
+        />
+        <div className={homeStyles.closingScrim} aria-hidden />
+        <Reveal className={`${homeStyles.container} ${homeStyles.closingContent}`}>
+          <p className={homeStyles.closingEyebrow}>Ready to Talk?</p>
+          <h2 className={homeStyles.closingHeading}>
+            Ask your questions openly before you visit any site
+          </h2>
+          <div className={homeStyles.ctaRow}>
+            <Pill href={CONTACT.whatsapp}>WhatsApp Us</Pill>
+            <Pill href={CONTACT.tel} className="pill-dark">
+              Call {CONTACT.phoneDisplay}
+            </Pill>
+          </div>
+        </Reveal>
+      </section>
+
+      <SiteFooter />
+
+      <FloatingActions />
+    </div>
+  );
+}

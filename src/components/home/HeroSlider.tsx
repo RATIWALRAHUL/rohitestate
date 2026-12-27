@@ -1,0 +1,119 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { Pill } from "@/components/ui/Pill";
+import styles from "./HeroSlider.module.css";
+
+const SLIDES = [
+  {
+    src: "/images/hero-land-panoramic.jpg",
+    fg: "/images/hero-land-panoramic-fg.png",
+    alt: "Aerial panoramic view of a gated residential plotted township in Navi Mumbai with Sahyadri hills",
+    caption: "PANVEL · GATED PLOTTED TOWNSHIP",
+  },
+  {
+    src: "/images/hero-slide-2.jpg",
+    fg: "/images/hero-slide-2-fg.png",
+    alt: "Sweeping palm-lined residential plotted development with Sahyadri mountain ridge in Navi Mumbai",
+    caption: "KHALAPUR · SAHYADRI FOOTHILLS",
+  },
+  {
+    src: "/images/hero-slide-3.jpg",
+    fg: "/images/hero-slide-3-fg.png",
+    alt: "Morning mist aerial view of demarcated residential plots and wide roads near Navi Mumbai",
+    caption: "NAVI MUMBAI · CLEAR-TITLE PLOTS",
+  },
+];
+
+export function HeroSlider() {
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActive((prev) => (prev + 1) % SLIDES.length);
+    }, 5500);
+    return () => clearInterval(timer);
+  }, []);
+
+  return (
+    <section id="top" className={styles.hero}>
+      {/* Layer 0: Full background photos */}
+      {SLIDES.map((slide, idx) => (
+        <div
+          key={slide.src}
+          className={`${styles.slide} ${idx === active ? styles.slideActive : ""}`}
+          aria-hidden={idx !== active}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element -- panoramic full-bleed hero slide */}
+          <img src={slide.src} alt={slide.alt} className={styles.bgImg} />
+        </div>
+      ))}
+
+      {/* Layer 1: Subtle sky readability wash */}
+      <div className={styles.skyVeil} aria-hidden />
+
+      {/* Layer 2: Giant LAND wordmark behind the real mountain ridge */}
+      <p aria-hidden className={styles.bigWord}>
+        LAND
+      </p>
+
+      {/* Layer 3: Transparent-sky foreground cutouts */}
+      {SLIDES.map((slide, idx) => (
+        <div
+          key={slide.fg}
+          className={`${styles.slideFg} ${idx === active ? styles.slideActive : ""}`}
+          aria-hidden
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element -- sky-masked mountain foreground cutout */}
+          <img src={slide.fg} alt="" className={styles.bgImg} />
+        </div>
+      ))}
+
+      {/* Layer 4: Subtle bottom scrim */}
+      <div className={styles.bottomScrim} aria-hidden />
+
+      {/* Layer 5: Single unified hero content block (vertically balanced) */}
+      <div className={styles.topContent}>
+        <p className={styles.eyebrow}>
+          <span className={styles.eyebrowDot} aria-hidden />
+          Independent Plot Advisory · Navi Mumbai
+        </p>
+        <h1 className={styles.title}>
+          Build your dream home
+          <br />
+          on your own land in <span className={styles.titleAccent}>Navi Mumbai.</span>
+        </h1>
+        <p className={styles.desc}>
+          Straight guidance across Ulwe, Kharghar, Panvel, Taloja and Dronagiri — with paperwork
+          checked before we show you anything.
+        </p>
+        <div className={styles.ctaRow}>
+          <Pill href="#projects" className="pill-dark">
+            Explore Verified Plots
+          </Pill>
+          <Pill href="#contact">Book a Site Visit</Pill>
+        </div>
+      </div>
+
+      {/* Layer 5: Bottom statement + slide dots */}
+      <div className={styles.bottomContent}>
+        <div className={styles.rightMeta}>
+          <p className={styles.statement}>Built on trust. Guided by honesty.</p>
+          <div className={styles.dots} role="tablist" aria-label="Hero slide controls">
+            {SLIDES.map((s, idx) => (
+              <button
+                key={s.src}
+                type="button"
+                role="tab"
+                aria-selected={idx === active}
+                aria-label={`Show slide ${idx + 1}: ${s.caption}`}
+                onClick={() => setActive(idx)}
+                className={`${styles.dot} ${idx === active ? styles.dotActive : ""}`}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
