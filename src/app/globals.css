@@ -81,6 +81,11 @@ button {
 
 img {
   max-width: 100%;
+  /* next/image sets width/height as plain HTML attributes; without this,
+     a CSS width override (100% or a cap) leaves the attribute's height
+     untouched and the image renders stretched. Fill-mode images are
+     unaffected (Next sets their sizing via a higher-specificity inline style). */
+  height: auto;
 }
 
 /* Shared editorial pill buttons & badges */

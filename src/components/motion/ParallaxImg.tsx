@@ -4,7 +4,6 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import Image from "next/image";
 import { useIsDesktop } from "./useIsDesktop";
-import { DURATION, EASE } from "./tokens";
 
 const MotionImage = motion.create(Image);
 
@@ -30,15 +29,11 @@ export function ParallaxImg({
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], isDesktop ? [-range, range] : [0, 0]);
 
+  // No whileInView entrance here: nesting it with this image's own continuous
+  // useScroll tracking proved unreliable (the photo could get stuck invisible
+  // indefinitely) - the scroll parallax below is the only animation needed.
   return (
-    <motion.div
-      data-anim
-      className={wrapClassName}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: DURATION.reveal, ease: EASE }}
-    >
+    <div data-anim className={wrapClassName}>
       <MotionImage
         ref={ref}
         src={src}
@@ -48,6 +43,6 @@ export function ParallaxImg({
         className={className}
         style={{ y }}
       />
-    </motion.div>
+    </div>
   );
 }
