@@ -5,6 +5,7 @@ import { ServicesAccordion } from "@/components/home/ServicesAccordion";
 import { PromisesSlider } from "@/components/home/PromisesSlider";
 import { ProcessRail } from "@/components/home/ProcessRail";
 import { HeroSlider } from "@/components/home/HeroSlider";
+import { MobileAutoCarousel } from "@/components/home/MobileAutoCarousel";
 import { SmartHeader } from "@/components/layout/SmartHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { FloatingActions } from "@/components/layout/FloatingActions";
@@ -27,25 +28,25 @@ const WHY_NAVI_MUMBAI = [
   {
     title: "Atal Setu (MTHL)",
     text: "Direct sea-bridge connectivity cutting travel time between South Mumbai and Navi Mumbai.",
-    image: "/images/atal-setu.jpg",
+    image: "https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/atal-setu.webp?tr=f-webp,q-82",
     alt: "Atal Setu Trans Harbour Link connecting Mumbai and Navi Mumbai",
   },
   {
     title: "Navi Mumbai Airport",
     text: "NMIA growth corridor driving long-term residential and commercial demand across Panvel & Ulwe.",
-    image: "/images/navi-mumbai-airport.jpg",
+    image: "https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/navi-mumbai-airport.webp?tr=f-webp,q-82",
     alt: "Navi Mumbai International Airport terminal",
   },
   {
     title: "Elevated Metro Network",
     text: "Expanding rapid transit linking Kharghar, Taloja and upcoming residential nodes.",
-    image: "/images/navi-mumbai-metro.jpg",
+    image: "https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/navi-mumbai-metro.webp?tr=f-webp,q-82",
     alt: "Navi Mumbai elevated metro corridor",
   },
   {
     title: "Kharghar Corporate Park",
     text: "Upcoming commercial hub positioned to anchor employment and planned urban growth.",
-    image: "/images/kharghar-corporate-park.jpg",
+    image: "https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/kharghar-corporate-park.webp?tr=f-webp,q-82",
     alt: "Kharghar Corporate Park commercial skyline",
   },
 ];
@@ -58,7 +59,7 @@ const FEATURED_TOWNSHIPS = [
     area: "37 Acres · 1,119–5,000 sq ft",
     rera: "P52000054353",
     desc: "Royal-themed MSRDC-approved plotted township with 9m, 12m & 30m roads, five parks, temple and clubhouse.",
-    image: "/projects/the-riyasat-sankalp/images/entry-gate-banner.png",
+    image: "https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/projects/the-riyasat-sankalp/entry-gate-banner_osjTQNu2D.png?tr=f-webp,q-82",
     alt: "The Riyasat Sankalp grand entrance gate, Village Nadhal, Khalapur",
   },
   {
@@ -68,7 +69,7 @@ const FEATURED_TOWNSHIPS = [
     area: "23.82 Acres · 1,100–2,500 sq ft",
     rera: "P52000079379",
     desc: "Low-density green gated community featuring a central Shiva waterfall landmark and 25+ lifestyle amenities.",
-    image: "/projects/riyasat-bliss/images/gallery_01.jpg",
+    image: "https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/projects/riyasat-bliss/gallery_01_ZJHFXK-1vk.jpg?tr=f-webp,q-82",
     alt: "Riyasat Bliss grand entrance gate at dusk, Mohape, Panvel",
   },
   {
@@ -78,7 +79,7 @@ const FEATURED_TOWNSHIPS = [
     area: "17 Acres · 1,119–5,000 sq ft",
     rera: "PP1270002600684",
     desc: "Modern-contemporary mountain-view plotted township just 15 minutes from the Mumbai-Pune Expressway.",
-    image: "/projects/riyasat-montera/images/banner.jpg",
+    image: "https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/projects/riyasat-montera/banner_75Cw6HzEmW.jpg?tr=f-webp,q-82",
     alt: "Riyasat Montera entrance gate with hills, Ambivali, Panvel",
   },
 ];
@@ -89,7 +90,7 @@ const MORE_TOWNSHIPS = [
     name: "Sankalp Meadows",
     location: "Village Nadhal, Khalapur",
     meta: "13 Acres · MahaRERA P52000077315 · 5 mins from Chauk Station",
-    image: "/projects/sankalp-meadows/images/banner.jpg",
+    image: "https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/projects/sankalp-meadows/banner_Bw2bnc43V.jpg?tr=f-webp,q-82",
     alt: "Sankalp Meadows modern plotted township",
   },
   {
@@ -97,7 +98,7 @@ const MORE_TOWNSHIPS = [
     name: "Riyasat Royalcrest",
     location: "Wavandhal, Old Mumbai-Pune Hwy",
     meta: "15 Acres · MahaRERA PP1270002600401 · European-style gated community",
-    image: "/projects/riyasat-royalcrest/images/banner.jpg",
+    image: "https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/projects/riyasat-royalcrest/banner_jXLkhPVGRL.jpg?tr=f-webp,q-82",
     alt: "Riyasat Royalcrest European entrance arch",
   },
 ];
@@ -168,7 +169,7 @@ export default function HomePage() {
 
         {/* True transparent-BG 3D cutout portrait touching bottom edge, with subtle scroll parallax */}
         <ParallaxImg
-          src="/images/rohit-cutout.png"
+          src="https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/rohit-cutout.webp?tr=f-webp,q-82"
           alt="Rohit Kumawat, Founder and Land Advisor"
           className={styles.founderPhoto}
           wrapClassName={styles.founderPhotoWrap}
@@ -208,7 +209,12 @@ export default function HomePage() {
             </Pill>
           </div>
 
-          <div className={styles.showcaseGrid} data-lenis-prevent>
+          <MobileAutoCarousel
+            className={styles.showcaseGrid}
+            itemCount={FEATURED_TOWNSHIPS.length}
+            intervalMs={3600}
+            label="Featured townships"
+          >
             {FEATURED_TOWNSHIPS.map((t, idx) => (
               <Reveal key={t.name} delay={idx * 0.08}>
                 <Link href={`/properties/${t.slug}`} className={styles.projectCard}>
@@ -219,7 +225,7 @@ export default function HomePage() {
                       className={styles.projectImg}
                       delay={idx * 0.08}
                       fill
-                      sizes="(max-width: 860px) 82vw, (max-width: 1024px) 50vw, 33vw"
+                      sizes="(max-width: 860px) 78vw, (max-width: 1024px) 50vw, 33vw"
                     />
                     <span className={styles.projectRera}>RERA: {t.rera}</span>
                   </div>
@@ -238,9 +244,14 @@ export default function HomePage() {
                 </Link>
               </Reveal>
             ))}
-          </div>
+          </MobileAutoCarousel>
 
-          <div className={styles.moreGrid} data-lenis-prevent>
+          <MobileAutoCarousel
+            className={styles.moreGrid}
+            itemCount={MORE_TOWNSHIPS.length}
+            intervalMs={4200}
+            label="More verified townships"
+          >
             {MORE_TOWNSHIPS.map((t, idx) => (
               <Reveal key={t.name} delay={idx * 0.08} direction={idx % 2 === 0 ? "left" : "right"}>
                 <Link href={`/properties/${t.slug}`} className={styles.moreCard}>
@@ -251,7 +262,7 @@ export default function HomePage() {
                     delay={idx * 0.08}
                     width={140}
                     height={105}
-                    sizes="(max-width: 860px) 100vw, 140px"
+                    sizes="(max-width: 860px) 78vw, 140px"
                   />
                   <div className={styles.moreBody}>
                     <h3 className={styles.whyCardTitle}>{t.name}</h3>
@@ -263,7 +274,7 @@ export default function HomePage() {
                 </Link>
               </Reveal>
             ))}
-          </div>
+          </MobileAutoCarousel>
         </div>
       </section>
 
@@ -273,7 +284,7 @@ export default function HomePage() {
           <div className={styles.trustGrid}>
             <Reveal direction="left">
               <Image
-                src="/images/trust-documents-visit.jpg"
+                src="https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/trust-documents-visit.webp?tr=f-webp,q-82"
                 alt="Rohit Kumawat calmly explaining land documents outdoors to an Indian family in Panvel"
                 width={1344}
                 height={756}
@@ -353,7 +364,7 @@ export default function HomePage() {
       {/* 10. Closing Panoramic Hero-Style CTA Section */}
       <section id="contact" className={styles.closing}>
         <Image
-          src="/images/bliss-site-1.jpg"
+          src="https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/bliss-site-1.webp?tr=f-webp,q-82"
           alt="Evening view of Riyasat Bliss grand entrance gate and colonnade"
           fill
           sizes="100vw"

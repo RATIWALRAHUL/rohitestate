@@ -109,7 +109,7 @@ export function SmartHeader() {
           >
             {/* eslint-disable-next-line @next/next/no-img-element -- transparent brand logo */}
             <img
-              src="/images/logo-light.png"
+              src="https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/logo-light.webp?tr=f-webp,q-82"
               alt="PlotInNaviMumbai — Trust, Transparency, Growth"
               className={styles.logoImg}
             />

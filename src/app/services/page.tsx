@@ -26,7 +26,7 @@ const SERVICES = [
       "Plot size, facing, corner & road-width guidance",
       "Zero push toward unsuitable inventory",
     ],
-    image: "/images/riyasat-bliss.jpg",
+    image: "https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/riyasat-bliss.webp?tr=f-webp,q-82",
     alt: "Riyasat Bliss residential plots in Panvel",
   },
   {
@@ -38,7 +38,7 @@ const SERVICES = [
       "Intended-use & zoning alignment check",
       "Long-term holding vs yield clarity",
     ],
-    image: "/images/kharghar-corporate-park.jpg",
+    image: "https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/kharghar-corporate-park.webp?tr=f-webp,q-82",
     alt: "Kharghar Corporate Park commercial corridor",
   },
   {
@@ -50,7 +50,7 @@ const SERVICES = [
       "MSRDC / Collector NA & MahaRERA status check",
       "Drawbacks or open questions flagged upfront",
     ],
-    image: "/images/promise-documents-review.jpg",
+    image: "https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/promise-documents-review.webp?tr=f-webp,q-82",
     alt: "Rohit Kumawat reviewing land papers with a client at his desk",
   },
   {
@@ -62,7 +62,7 @@ const SERVICES = [
       "On-site walk-through of plot boundaries & amenities",
       "Honest answers on surroundings & timelines",
     ],
-    image: "/images/site-visit-shortlist.jpg",
+    image: "https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/site-visit-shortlist.webp?tr=f-webp,q-82",
     alt: "Rohit Kumawat guiding buyers on an outdoor site visit in Panvel",
   },
 ];
@@ -142,7 +142,7 @@ export default function ServicesPage() {
 
       <section id="contact" className={homeStyles.closing}>
         <Image
-          src="/images/bliss-site-1.jpg"
+          src="https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/bliss-site-1.webp?tr=f-webp,q-82"
           alt="Evening view of Riyasat Bliss grand entrance gate"
           fill
           sizes="100vw"

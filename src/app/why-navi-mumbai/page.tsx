@@ -19,37 +19,37 @@ const CATALYSTS = [
   {
     title: "Atal Setu (MTHL)",
     text: "India's longest sea bridge connecting South Mumbai directly to Ulwe & Navi Mumbai, dramatically compressing commute times.",
-    image: "/images/atal-setu.jpg",
+    image: "https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/atal-setu.webp?tr=f-webp,q-82",
     alt: "Atal Setu Trans Harbour Link connecting Mumbai and Navi Mumbai",
   },
   {
     title: "Navi Mumbai International Airport",
     text: "A transformational aerotropolis catalyst driving sustained residential, hospitality and commercial land demand around Panvel & Ulwe.",
-    image: "/images/navi-mumbai-airport.jpg",
+    image: "https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/navi-mumbai-airport.webp?tr=f-webp,q-82",
     alt: "Navi Mumbai International Airport terminal design",
   },
   {
     title: "Elevated Metro Network",
     text: "Modern rapid transit improving daily connectivity between Belapur, Kharghar, Taloja and surrounding growth pockets.",
-    image: "/images/navi-mumbai-metro.jpg",
+    image: "https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/navi-mumbai-metro.webp?tr=f-webp,q-82",
     alt: "Navi Mumbai elevated metro corridor",
   },
   {
     title: "Kharghar Corporate Park",
     text: "Planned commercial & business district envisioned to anchor future employment and urban infrastructure across the region.",
-    image: "/images/kharghar-corporate-park.jpg",
+    image: "https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/kharghar-corporate-park.webp?tr=f-webp,q-82",
     alt: "Kharghar Corporate Park skyline",
   },
   {
     title: "CIDCO Planned Sector Grid",
     text: "Wide planned highways, social infrastructure and multi-modal corridors built for long-term urban livability.",
-    image: "/images/navi-mumbai-infra.jpg",
+    image: "https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/navi-mumbai-infra.webp?tr=f-webp,q-82",
     alt: "Modern planned highway infrastructure in Navi Mumbai",
   },
   {
     title: "Gated Plotted Townships",
     text: "MSRDC & MahaRERA registered plotted communities in Panvel & Khalapur offering clean title, wide internal roads and open greenery.",
-    image: "/images/panvel-gated-township.jpg",
+    image: "https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/panvel-gated-township.webp?tr=f-webp,q-82",
     alt: "Gated plotted township near Panvel with Sahyadri hills",
   },
 ];
@@ -84,7 +84,7 @@ export default function WhyNaviMumbaiPage() {
 
       <section className={styles.hero}>
         <Image
-          src="/images/atal-setu.jpg"
+          src="https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/atal-setu.webp?tr=f-webp,q-82"
           alt="Atal Setu bridge connecting Mumbai and Navi Mumbai at sunset"
           fill
           priority
@@ -157,7 +157,7 @@ export default function WhyNaviMumbaiPage() {
 
       <section id="contact" className={homeStyles.closing}>
         <Image
-          src="/images/bliss-site-1.jpg"
+          src="https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/bliss-site-1.webp?tr=f-webp,q-82"
           alt="Evening view of Riyasat Bliss grand entrance gate"
           fill
           sizes="100vw"

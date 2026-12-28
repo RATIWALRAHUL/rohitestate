@@ -45,11 +45,11 @@ const HERO_WORD_MAP: Record<string, string> = {
 };
 
 const HERO_IMAGE_MAP: Record<string, string> = {
-  "the-riyasat-sankalp": "/projects/the-riyasat-sankalp/images/entry-gate-banner.png",
-  "sankalp-meadows": "/projects/sankalp-meadows/images/banner.jpg",
-  "riyasat-bliss": "/projects/riyasat-bliss/images/gallery_01.jpg",
-  "riyasat-montera": "/projects/riyasat-montera/images/banner.jpg",
-  "riyasat-royalcrest": "/projects/riyasat-royalcrest/images/banner.jpg",
+  "the-riyasat-sankalp": "https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/projects/the-riyasat-sankalp/entry-gate-banner_osjTQNu2D.png?tr=f-webp,q-82",
+  "sankalp-meadows": "https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/projects/sankalp-meadows/banner_Bw2bnc43V.jpg?tr=f-webp,q-82",
+  "riyasat-bliss": "https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/projects/riyasat-bliss/gallery_01_ZJHFXK-1vk.jpg?tr=f-webp,q-82",
+  "riyasat-montera": "https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/projects/riyasat-montera/banner_75Cw6HzEmW.jpg?tr=f-webp,q-82",
+  "riyasat-royalcrest": "https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/projects/riyasat-royalcrest/banner_jXLkhPVGRL.jpg?tr=f-webp,q-82",
 };
 
 function enrich(raw: RawProject): Project {
@@ -66,7 +66,7 @@ function enrich(raw: RawProject): Project {
   return {
     ...raw,
     heroWord: HERO_WORD_MAP[raw.slug] ?? raw.name.split(" ").pop()?.toUpperCase() ?? "PLOT",
-    heroImage: HERO_IMAGE_MAP[raw.slug] ?? gallery[0] ?? "/images/hero-land-panoramic.jpg",
+    heroImage: HERO_IMAGE_MAP[raw.slug] ?? gallery[0] ?? "https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/hero-land-panoramic.webp?tr=f-webp,q-82",
     overviewImage: overviewImage ?? gallery[0] ?? null,
     layoutImage,
     qrImage,
@@ -126,7 +126,7 @@ export const getLiveProjects = cache(async (): Promise<Project[]> => {
       images_folder: "",
       images: d.gallery ?? [],
       heroWord: d.heroWord || d.name.split(" ").pop()?.toUpperCase() || "PLOT",
-      heroImage: d.heroImage || "/images/hero-land-panoramic.jpg",
+      heroImage: d.heroImage || "https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/hero-land-panoramic.webp?tr=f-webp,q-82",
       overviewImage: d.overviewImage || null,
       layoutImage: d.layoutImage || null,
       qrImage: d.qrImage || null,

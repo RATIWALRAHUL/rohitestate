@@ -1151,10 +1151,8 @@
     grid-template-columns: 1fr;
   }
 
-  /* Horizontal swipe with snap instead of a stacked grid */
-  .whyGrid,
-  .showcaseGrid,
-  .moreGrid {
+  /* Horizontal swipe with centered peek from both sides + smooth auto-scroll */
+  .whyGrid {
     display: flex;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
@@ -1164,23 +1162,37 @@
     padding: 2px var(--gutter) 10px;
   }
 
+  .showcaseGrid,
+  .moreGrid {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin: 24px calc(var(--gutter) * -1) 0;
+    padding: 4px 11% 10px;
+  }
+
   .whyGrid::-webkit-scrollbar,
   .showcaseGrid::-webkit-scrollbar,
   .moreGrid::-webkit-scrollbar {
     display: none;
   }
 
-  .whyGrid > *,
-  .showcaseGrid > * {
+  .whyGrid > * {
     scroll-snap-align: start;
     flex: 0 0 82%;
     max-width: 82%;
   }
 
+  .showcaseGrid > *,
   .moreGrid > * {
-    scroll-snap-align: start;
-    flex: 0 0 88%;
-    max-width: 88%;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    flex: 0 0 78%;
+    max-width: 78%;
   }
 
   .moreCard {

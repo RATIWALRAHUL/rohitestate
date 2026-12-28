@@ -13,37 +13,37 @@ const STEPS = [
   {
     name: "Understand your needs",
     text: "We start with your goals, family plans, budget and preferred Navi Mumbai node.",
-    image: "/projects/riyasat-bliss/images/gallery_02.jpg",
+    image: "https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/projects/riyasat-bliss/gallery_02_iOYPfrOsF.jpg?tr=f-webp,q-82",
     alt: "Riyasat Bliss landscaped residential grounds",
   },
   {
     name: "Shortlist the right plots",
     text: "Clear side-by-side comparison of verified townships that match your criteria.",
-    image: "/images/site-visit-shortlist.jpg",
+    image: "https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/site-visit-shortlist.webp?tr=f-webp,q-82",
     alt: "Rohit Kumawat explaining plotted land options outdoors to buyers in Panvel",
   },
   {
     name: "Coordinate document checks",
     text: "7/12 extracts, title history, NA & MahaRERA approvals reviewed in plain language.",
-    image: "/images/promise-documents-review.jpg",
+    image: "https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/promise-documents-review.webp?tr=f-webp,q-82",
     alt: "Rohit Kumawat calmly reviewing printed land ownership papers with a client",
   },
   {
     name: "Visit and decide at your pace",
     text: "Walk the site with your family, ask every question openly — zero pressure to commit.",
-    image: "/images/trust-documents-visit.jpg",
+    image: "https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/trust-documents-visit.webp?tr=f-webp,q-82",
     alt: "Rohit Kumawat reviewing documents outdoors with a family on a Panvel plot site",
   },
   {
     name: "Discuss terms openly",
     text: "Pricing, payment schedules and all costs laid out transparently before you sign.",
-    image: "/images/promise-budget-planning.jpg",
+    image: "https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/promise-budget-planning.webp?tr=f-webp,q-82",
     alt: "Transparent property budget planning desk with folder and calculator",
   },
   {
     name: "Ongoing support",
     text: "Guidance through booking, documentation and possession — long after the sale.",
-    image: "/projects/the-riyasat-sankalp/images/gallery_03.jpg",
+    image: "https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/projects/the-riyasat-sankalp/gallery_03_OG0waXXY0z.jpg?tr=f-webp,q-82",
     alt: "The Riyasat Sankalp clubhouse and garden",
   },
 ];

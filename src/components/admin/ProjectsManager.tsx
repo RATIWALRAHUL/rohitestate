@@ -205,7 +205,7 @@ export function ProjectsManager() {
             <div key={p._id || p.slug} className={styles.card}>
               {/* eslint-disable-next-line @next/next/no-img-element -- project cover preview */}
               <img
-                src={p.heroImage || "/images/hero-land-panoramic.jpg"}
+                src={p.heroImage || "https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/hero-land-panoramic.webp?tr=f-webp,q-82"}
                 alt={p.name}
                 className={styles.cardImg}
               />

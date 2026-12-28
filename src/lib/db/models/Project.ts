@@ -65,5 +65,8 @@ const ProjectSchema = new Schema<IProject>(
   { timestamps: true }
 );
 
+ProjectSchema.index({ isPublished: 1, order: 1, createdAt: -1 });
+ProjectSchema.index({ featured: 1, isPublished: 1, order: 1 });
+
 export const ProjectModel: Model<IProject> =
   mongoose.models.Project || mongoose.model<IProject>("Project", ProjectSchema);

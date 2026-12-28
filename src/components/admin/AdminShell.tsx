@@ -44,7 +44,7 @@ export function AdminShell({
     <div className={styles.shell}>
       <header className={styles.mobileTopBar}>
         {/* eslint-disable-next-line @next/next/no-img-element -- brand logo */}
-        <img src="/images/logo-light.png" alt="PlotInNaviMumbai" className={styles.mobileLogo} />
+        <img src="https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/logo-light.webp?tr=f-webp,q-82" alt="PlotInNaviMumbai" className={styles.mobileLogo} />
         <button
           type="button"
           className={styles.mobileToggle}
@@ -68,7 +68,7 @@ export function AdminShell({
         <div className={styles.brand}>
           {/* eslint-disable-next-line @next/next/no-img-element -- brand logo */}
           <img
-            src="/images/logo-light.png"
+            src="https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/logo-light.webp?tr=f-webp,q-82"
             alt="PlotInNaviMumbai"
             className={styles.logo}
           />

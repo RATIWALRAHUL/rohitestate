@@ -69,7 +69,7 @@ export default function AboutPage() {
 
           <Reveal direction="right" delay={0.1} className={styles.portraitWrap}>
             <Image
-              src="/images/rohit-cutout.png"
+              src="https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/rohit-cutout.webp?tr=f-webp,q-82"
               alt="Rohit Kumawat, Founder and Land Advisor"
               width={864}
               height={983}
@@ -124,7 +124,7 @@ export default function AboutPage() {
       {/* Closing CTA */}
       <section id="contact" className={homeStyles.closing}>
         <Image
-          src="/images/trust-documents-visit.jpg"
+          src="https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/trust-documents-visit.webp?tr=f-webp,q-82"
           alt="Rohit Kumawat reviewing land papers outdoors with a family"
           fill
           sizes="100vw"

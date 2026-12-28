@@ -40,15 +40,21 @@ export async function GET(req: Request) {
       filter.$or = [{ name: rx }, { phone: rx }, { project: rx }, { node: rx }, { message: rx }];
     }
 
-    const inquiries = await Inquiry.find(filter).sort({ createdAt: -1 }).lean();
-    return NextResponse.json({
-      configured: true,
-      count: inquiries.length,
-      inquiries: inquiries.map((d) => ({
-        ...d,
-        _id: String(d._id),
-      })),
-    });
+    const inquiries = await Inquiry.find(filter)
+      .sort({ createdAt: -1 })
+      .limit(500)
+      .lean();
+    return NextResponse.json(
+      {
+        configured: true,
+        count: inquiries.length,
+        inquiries: inquiries.map((d) => ({
+          ...d,
+          _id: String(d._id),
+        })),
+      },
+      { headers: { "Cache-Control": "private, no-store" } }
+    );
   } catch (err) {
     console.error("[GET /api/inquiries] error:", err);
     return NextResponse.json(

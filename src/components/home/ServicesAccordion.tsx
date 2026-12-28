@@ -12,25 +12,25 @@ const SERVICES = [
   {
     name: "Residential Plots",
     text: "Shortlisting plots that suit your budget, family plans and preferred node.",
-    image: "/images/riyasat-bliss.jpg",
+    image: "https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/riyasat-bliss.webp?tr=f-webp,q-82",
     alt: "Riyasat Bliss residential plots",
   },
   {
     name: "Commercial Plots",
     text: "Looking at access, surroundings and intended use before you invest.",
-    image: "/images/kharghar-corporate-park.jpg",
+    image: "https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/kharghar-corporate-park.webp?tr=f-webp,q-82",
     alt: "Kharghar corporate park, a commercial development node",
   },
   {
     name: "Document Verification",
     text: "Checking the papers and explaining them in plain language before you decide.",
-    image: "/images/promise-documents-review.jpg",
+    image: "https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/promise-documents-review.webp?tr=f-webp,q-82",
     alt: "Rohit Kumawat reviewing land ownership papers with a client",
   },
   {
     name: "Guided Site Visits",
     text: "See the plot and its surroundings in person, at your own pace.",
-    image: "/images/site-visit-shortlist.jpg",
+    image: "https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/site-visit-shortlist.webp?tr=f-webp,q-82",
     alt: "Rohit Kumawat guiding buyers on a Panvel plot site visit",
   },
 ];

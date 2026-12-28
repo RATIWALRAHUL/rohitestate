@@ -10,20 +10,20 @@ import styles from "./HeroSlider.module.css";
 
 const SLIDES = [
   {
-    src: "/images/hero-land-panoramic.jpg",
-    fg: "/images/hero-land-panoramic-fg.png",
+    src: "https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/hero-land-panoramic.webp?tr=f-webp,q-82",
+    fg: "https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/hero-land-panoramic-fg.webp?tr=f-webp,q-82",
     alt: "Aerial panoramic view of a gated residential plotted township in Navi Mumbai with Sahyadri hills",
     caption: "PANVEL · GATED PLOTTED TOWNSHIP",
   },
   {
-    src: "/images/hero-slide-2.jpg",
-    fg: "/images/hero-slide-2-fg.png",
+    src: "https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/hero-slide-2.webp?tr=f-webp,q-82",
+    fg: "https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/hero-slide-2-fg.webp?tr=f-webp,q-82",
     alt: "Sweeping palm-lined residential plotted development with Sahyadri mountain ridge in Navi Mumbai",
     caption: "KHALAPUR · SAHYADRI FOOTHILLS",
   },
   {
-    src: "/images/hero-slide-3.jpg",
-    fg: "/images/hero-slide-3-fg.png",
+    src: "https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/hero-slide-3.webp?tr=f-webp,q-82",
+    fg: "https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/hero-slide-3-fg.webp?tr=f-webp,q-82",
     alt: "Morning mist aerial view of demarcated residential plots and wide roads near Navi Mumbai",
     caption: "NAVI MUMBAI · CLEAR-TITLE PLOTS",
   },

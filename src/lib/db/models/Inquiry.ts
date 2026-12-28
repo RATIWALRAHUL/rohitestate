@@ -42,5 +42,8 @@ const InquirySchema = new Schema<IInquiry>(
   { timestamps: true }
 );
 
+InquirySchema.index({ createdAt: -1 });
+InquirySchema.index({ status: 1, createdAt: -1 });
+
 export const Inquiry: Model<IInquiry> =
   mongoose.models.Inquiry || mongoose.model<IInquiry>("Inquiry", InquirySchema);

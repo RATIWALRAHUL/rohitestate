@@ -47,17 +47,22 @@ export function ProjectGallery({
     <>
       <div className={styles.grid}>
         {images.map((src, idx) => (
-          <Reveal key={src} delay={Math.min(idx, 8) * 0.05}>
+          <Reveal
+            key={src}
+            delay={Math.min(idx, 8) * 0.04}
+            className={`${styles.item} ${idx === 0 ? styles.itemWide : ""}`}
+          >
             <button
               type="button"
               onClick={() => setActive(idx)}
-              className={`${styles.card} ${idx === 0 ? styles.cardWide : ""}`}
+              className={styles.card}
               aria-label={`Open ${projectName} photo ${idx + 1}`}
             >
               <Image
                 src={src}
                 alt={`${projectName} — view ${idx + 1}`}
                 fill
+                unoptimized
                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                 className={styles.img}
               />
@@ -104,6 +109,7 @@ export function ProjectGallery({
               alt={`${projectName} — full view ${active + 1}`}
               width={1600}
               height={1200}
+              unoptimized
               sizes="92vw"
               className={styles.lightboxImg}
               onClick={(e) => e.stopPropagation()}
