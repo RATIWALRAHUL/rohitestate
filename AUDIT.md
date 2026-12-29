@@ -408,3 +408,77 @@ TypeScript error (not this phase's file). Did not re-run Lighthouse or performan
 since it's admin-gated; flagging as a nice-to-have, not a gap, given the authenticated-only
 threat model). `npm audit` now reports 0 vulnerabilities - this should be re-checked periodically
 going forward, not treated as a permanent state.
+
+---
+
+## Phase 6 findings (SEO)
+
+**Keyword research**: see `SEO-KEYWORDS.md` - 5 primary, 7 node-specific long-tail, 5
+trust/verification long-tail, and 5 question-style keywords, each mapped to one existing page or
+an explicit "blog topic, not yet written" (the blog has zero posts per LOW-1 - a content gap, not
+something this phase invented content to fill). Off-page task list (GSC, GBP, Bing, realistic
+backlink sources) included in the same file.
+
+**Titles/meta/H1**: all 10 public page types already have unique titles/descriptions via
+`pageMetadata()` (verified by reading every one, not just checking the function is called) -
+no duplicates, no gaps. Dynamic pages (`/properties/[slug]`, `/blog/[slug]`) correctly generate
+per-entity metadata. H1 count: exactly one per page on every page type, including the home page
+(its H1 lives in `HeroSlider.tsx`, not `page.tsx` itself - a plain page.tsx grep would have missed
+it; confirmed via component-level search instead). No gap found or fixed here - this was already
+correct going into this phase.
+
+**Found and fixed:**
+- **`robots.ts` didn't disallow `/admin`.** `allow: "/"` with no disallow rule meant nothing
+  stopped a crawler from attempting to index admin/login pages (they're auth-gated so wouldn't
+  index real content, but shouldn't be crawled at all as a matter of hygiene). Added
+  `disallow: "/admin"`.
+- **`sitemap.ts` was missing `/blog` and individual blog post URLs entirely.** The blog CMS feature
+  is new since the original sitemap was written; `getPublishedBlogs()` already exists and is safe
+  to call (returns `[]` today, zero published posts - matches LOW-1), so this now auto-includes
+  posts the moment any are published, with no further code change needed, consistent with this
+  project's existing "sitemap re-reads live data" pattern for properties.
+- **`/blog/[slug]` had no JSON-LD at all.** Added a new `blogPostingJsonLd()` helper to
+  `src/lib/seo.ts` (same `safeJsonLd()`-escaped pattern as the existing JSON-LD helpers) and wired
+  it into the blog detail page.
+
+**Verified correct, no JSON-LD mismatch**: spot-checked `realEstateListingJsonLd` output on
+`/properties/riyasat-bliss` against `getLiveProjectBySlug`'s actual returned fields (name,
+description, address, land area, plot sizes, gallery images) - all match real content, valid
+schema shape. Minor, not-fixed nit: the image array has one duplicate URL (hero image also appears
+in the gallery array) - harmless for schema validity, not worth the risk of touching the
+image-list-building logic this late in the review for a cosmetic duplicate.
+
+**Broken links / alt text**: grepped every internal `href="/..."` across the codebase - all 14
+unique paths resolve to real routes, none broken. One minor fragility noted, not fixed: a single
+hardcoded `/properties/the-riyasat-sankalp` link exists outside the normal project-driven
+components - if that specific township is ever removed from the DB this one link would 404; low
+risk, intentional content reference, flagging rather than touching. Alt text: `eslint` run across
+`src/app`+`src/components` found zero alt-text violations; the one `alt=""` found (`HeroSlider`'s
+sky-cutout overlay) is correctly paired with `aria-hidden` on its parent - genuinely decorative,
+not a gap.
+
+**Server-rendered/crawlable**: confirmed via raw `curl` (no JS) against a local production-mode
+server that the home page's real H1 text and a property page's real JSON-LD are both present in
+the initial HTML response, not client-fetched-after-mount - this site already does this correctly
+throughout (Server Components doing the data fetching), nothing to fix.
+
+**IMPORTANT - re-confirms and extends CRIT-2, found during this phase's own verification**:
+canonical/OG/sitemap/robots URLs STILL resolve to the broken `www.plotinnavimumbai.com` domain
+despite the `src/lib/seo.ts` code fallback now pointing at the `.vercel.app` URL. Root cause:
+`.env.local` has `NEXT_PUBLIC_SITE_URL` **explicitly set** to `https://www.plotinnavimumbai.com`,
+which overrides the code fallback entirely (env var wins over the `??` default, by design - that's
+not a bug in the fallback itself). `.env.local` is gitignored, so this can't be fixed by a commit
+on this branch. **This almost certainly means Vercel's own dashboard environment variables for
+this project have the same explicit override** (standard practice would be to set it there for
+production, not rely on a code default) - the user needs to check Vercel's Project Settings →
+Environment Variables for `NEXT_PUBLIC_SITE_URL` and either remove it (to let the `.vercel.app`
+fallback take over until the domain is fixed) or update it once `plotinnavimumbai.com` itself is
+fixed. This is a "you must do this yourself" item, not something any amount of code-branch work can
+close out.
+
+**Not done / out of scope this phase**: did not run Google's Rich Results Test (requires a live
+reachable URL; this branch isn't deployed) - manual field-by-field verification against real DB
+data was used instead, per the directive's own fallback instruction. Did not write the blog posts
+the keyword research surfaced as topics (would be inventing content, explicitly out of scope). Did
+not re-run Lighthouse's SEO category this phase (Phase 1/7's job) - no reason to expect it's
+changed given no `<head>`-level regression was introduced.

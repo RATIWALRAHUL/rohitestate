@@ -96,6 +96,26 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
   };
 }
 
+export function blogPostingJsonLd(post: {
+  title: string;
+  slug: string;
+  excerpt: string;
+  coverImage: string;
+  author: string;
+  publishedAt: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.excerpt,
+    image: [absoluteUrl(post.coverImage)],
+    author: { "@type": "Person", name: post.author },
+    datePublished: post.publishedAt,
+    mainEntityOfPage: absoluteUrl(`/blog/${post.slug}`),
+  };
+}
+
 export function faqJsonLd(items: { question: string; answer: string }[]) {
   return {
     "@context": "https://schema.org",

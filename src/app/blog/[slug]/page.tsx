@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { FloatingActions } from "@/components/layout/FloatingActions";
 import { Pill } from "@/components/ui/Pill";
 import { getPublishedBlogBySlug, getRelatedBlogs } from "@/lib/blogs";
-import { CONTACT, pageMetadata } from "@/lib/seo";
+import { CONTACT, pageMetadata, blogPostingJsonLd, safeJsonLd } from "@/lib/seo";
 import styles from "../Blog.module.css";
 
 export const dynamic = "force-dynamic";
@@ -75,6 +75,10 @@ export default async function BlogDetailPage({
 
   return (
     <div className={styles.page}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(blogPostingJsonLd(post)) }}
+      />
       <SmartHeader />
 
       <main>
