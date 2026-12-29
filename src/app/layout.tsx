@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, DM_Sans } from "next/font/google";
 import { MotionConfig } from "framer-motion";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { SITE_NAME, SITE_URL, realEstateAgentJsonLd, safeJsonLd } from "@/lib/seo";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { Telemetry } from "@/components/layout/Telemetry";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -54,8 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: safeJsonLd(realEstateAgentJsonLd()) }}
         />
-        <Analytics />
-        <SpeedInsights />
+        <Telemetry />
       </body>
     </html>
   );
