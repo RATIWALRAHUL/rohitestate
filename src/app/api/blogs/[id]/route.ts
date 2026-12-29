@@ -51,9 +51,22 @@ export async function PATCH(
     const body = await req.json();
     const patch: Record<string, unknown> = {};
 
-    if (typeof body.title === "string") patch.title = body.title.trim();
-    if (typeof body.excerpt === "string") patch.excerpt = body.excerpt.trim();
+    if (typeof body.title === "string") {
+      if (body.title.length > 200) {
+        return NextResponse.json({ error: "Title too long (max 200 characters)." }, { status: 400 });
+      }
+      patch.title = body.title.trim();
+    }
+    if (typeof body.excerpt === "string") {
+      if (body.excerpt.length > 500) {
+        return NextResponse.json({ error: "Excerpt too long (max 500 characters)." }, { status: 400 });
+      }
+      patch.excerpt = body.excerpt.trim();
+    }
     if (typeof body.content === "string") {
+      if (body.content.length > 50000) {
+        return NextResponse.json({ error: "Content too long (max 50,000 characters)." }, { status: 400 });
+      }
       patch.content = body.content.trim();
       if (!body.readTime) patch.readTime = estimateReadTime(body.content);
     }

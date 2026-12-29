@@ -4,11 +4,12 @@ const CSP = [
   "default-src 'self'",
   // Next.js injects inline RSC/hydration scripts and our JSON-LD <script> tag;
   // no nonce wiring exists yet, so 'unsafe-inline' is required here.
-  "script-src 'self' 'unsafe-inline'",
+  // va.vercel-scripts.com is Vercel Analytics/Speed Insights' script host.
+  "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https://ik.imagekit.io",
   "font-src 'self' data:",
-  "connect-src 'self'",
+  "connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

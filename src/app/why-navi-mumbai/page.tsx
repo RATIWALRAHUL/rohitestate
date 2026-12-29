@@ -82,12 +82,14 @@ export default function WhyNaviMumbaiPage() {
     <div className={styles.page}>
       <SmartHeader />
 
+      <main>
+
       <section className={styles.hero}>
         <Image
           src="https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/atal-setu.webp?tr=f-webp,q-82"
           alt="Atal Setu bridge connecting Mumbai and Navi Mumbai at sunset"
           fill
-          priority
+          preload
           sizes="100vw"
           className={styles.heroBg}
         />
@@ -175,6 +177,8 @@ export default function WhyNaviMumbaiPage() {
           </div>
         </Reveal>
       </section>
+
+      </main>
 
       <SiteFooter />
 

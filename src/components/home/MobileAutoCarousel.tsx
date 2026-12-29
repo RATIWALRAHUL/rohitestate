@@ -74,6 +74,8 @@ export function MobileAutoCarousel({
   useEffect(() => {
     if (itemCount <= 1) return;
     const mq = window.matchMedia("(max-width: 860px)");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reduceMotion.matches) return; // don't auto-move content for these users
 
     const timer = window.setInterval(() => {
       if (!mq.matches || !inViewRef.current || pausedRef.current) return;

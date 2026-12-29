@@ -93,6 +93,7 @@ export function PromisesSlider() {
 
   useEffect(() => {
     if (paused || !inView) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = setInterval(() => {
       setI((v) => (v + 1) % n);
     }, 4500);

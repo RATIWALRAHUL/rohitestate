@@ -1,18 +1,20 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
+
+function subscribeFactory(breakpoint: number) {
+  return (onChange: () => void) => {
+    const mq = window.matchMedia(`(min-width: ${breakpoint}px)`);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  };
+}
 
 /** SSR-safe: false on server/first paint, corrected on mount, live-updates on resize. */
 export function useIsDesktop(breakpoint = 768) {
-  const [isDesktop, setIsDesktop] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia(`(min-width: ${breakpoint}px)`);
-    setIsDesktop(mq.matches);
-    const onChange = () => setIsDesktop(mq.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, [breakpoint]);
-
-  return isDesktop;
+  return useSyncExternalStore(
+    subscribeFactory(breakpoint),
+    () => window.matchMedia(`(min-width: ${breakpoint}px)`).matches,
+    () => false
+  );
 }

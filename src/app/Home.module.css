@@ -522,9 +522,15 @@
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.projectCard:hover {
+.projectCard:hover,
+.projectCard:focus-visible {
   transform: translateY(-4px);
   box-shadow: 0 20px 44px rgba(7, 21, 37, 0.08);
+}
+
+.projectCard:focus-visible {
+  outline: 2px solid var(--color-navy);
+  outline-offset: 2px;
 }
 
 .projectImgWrap {
@@ -543,7 +549,8 @@
   transition: transform 0.4s ease;
 }
 
-.projectCard:hover .projectImg {
+.projectCard:hover .projectImg,
+.projectCard:focus-visible .projectImg {
   transform: scale(1.05);
 }
 
@@ -614,7 +621,8 @@
   transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.projectCard:hover .projectFooter span:last-child {
+.projectCard:hover .projectFooter span:last-child,
+.projectCard:focus-visible .projectFooter span:last-child {
   transform: translateX(4px);
 }
 
@@ -640,8 +648,14 @@
   transition: box-shadow 0.2s ease;
 }
 
-.moreCard:hover {
+.moreCard:hover,
+.moreCard:focus-visible {
   box-shadow: 0 14px 32px rgba(7, 21, 37, 0.07);
+}
+
+.moreCard:focus-visible {
+  outline: 2px solid var(--color-navy);
+  outline-offset: 2px;
 }
 
 .moreImg {
@@ -654,7 +668,8 @@
   transition: transform 0.4s ease;
 }
 
-.moreCard:hover .moreImg {
+.moreCard:hover .moreImg,
+.moreCard:focus-visible .moreImg {
   transform: scale(1.06);
 }
 

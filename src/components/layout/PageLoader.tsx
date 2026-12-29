@@ -24,7 +24,7 @@ export function PageLoader() {
       <div className={styles.center}>
         {/* eslint-disable-next-line @next/next/no-img-element -- brand logo darkened to match header */}
         <img
-          src="https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/logo-light.webp?tr=f-webp,q-82"
+          src="https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/logo-light.webp?tr=f-webp,q-82,w-240"
           alt="PlotInNaviMumbai"
           className={styles.logo}
         />

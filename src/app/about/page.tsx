@@ -40,6 +40,7 @@ export default function AboutPage() {
     <div className={styles.page}>
       <SmartHeader />
 
+      <main>
       {/* Founder Hero */}
       <section className={styles.hero}>
         <p aria-hidden className={styles.heroBigWord}>
@@ -144,6 +145,7 @@ export default function AboutPage() {
           </div>
         </Reveal>
       </section>
+      </main>
 
       <SiteFooter />
 

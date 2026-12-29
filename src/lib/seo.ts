@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 
 export const SITE_NAME = "PlotInNaviMumbai";
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.plotinnavimumbai.com";
+// shortcut: pointed at the .vercel.app URL because plotinnavimumbai.com's
+// domain alias is currently stale/broken; switch back once that's fixed.
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://rohitestate-five.vercel.app";
 
 export const CONTACT = {
   phoneDisplay: "+91 74248 45316",
@@ -91,6 +93,26 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
       name: item.name,
       item: absoluteUrl(item.path),
     })),
+  };
+}
+
+export function blogPostingJsonLd(post: {
+  title: string;
+  slug: string;
+  excerpt: string;
+  coverImage: string;
+  author: string;
+  publishedAt: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.excerpt,
+    image: [absoluteUrl(post.coverImage)],
+    author: { "@type": "Person", name: post.author },
+    datePublished: post.publishedAt,
+    mainEntityOfPage: absoluteUrl(`/blog/${post.slug}`),
   };
 }
 

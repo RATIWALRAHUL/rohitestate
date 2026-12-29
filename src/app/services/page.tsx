@@ -72,6 +72,8 @@ export default function ServicesPage() {
     <div className={styles.page}>
       <SmartHeader />
 
+      <main>
+
       <section className={styles.hero}>
         <p aria-hidden className={styles.heroBigWord}>
           SERVICES
@@ -162,6 +164,8 @@ export default function ServicesPage() {
           </div>
         </Reveal>
       </section>
+
+      </main>
 
       <SiteFooter />
 

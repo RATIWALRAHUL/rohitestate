@@ -18,16 +18,18 @@
   .dot {
     width: 7px;
     height: 7px;
+    box-sizing: content-box;
     border-radius: 999px;
     border: 0;
-    padding: 0;
+    padding: 18px;
     background: rgba(7, 21, 37, 0.22);
+    background-clip: content-box;
     cursor: pointer;
     transition: width 0.25s ease, background 0.25s ease;
   }
 
   .dotActive {
     width: 22px;
-    background: var(--color-navy);
+    background-color: var(--color-navy);
   }
 }

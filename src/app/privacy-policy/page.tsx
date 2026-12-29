@@ -16,6 +16,8 @@ export default function PrivacyPolicyPage() {
     <div className={styles.page}>
       <SmartHeader />
 
+      <main>
+
       <section className={styles.hero}>
         <span className={styles.heroWord} aria-hidden>
           PRIVACY
@@ -104,6 +106,8 @@ export default function PrivacyPolicyPage() {
           </div>
         </div>
       </section>
+
+      </main>
 
       <SiteFooter />
       <FloatingActions />

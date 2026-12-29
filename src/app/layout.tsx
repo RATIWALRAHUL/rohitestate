@@ -4,6 +4,7 @@ import { MotionConfig } from "framer-motion";
 import "./globals.css";
 import { SITE_NAME, SITE_URL, realEstateAgentJsonLd, safeJsonLd } from "@/lib/seo";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { Telemetry } from "@/components/layout/Telemetry";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -52,6 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: safeJsonLd(realEstateAgentJsonLd()) }}
         />
+        <Telemetry />
       </body>
     </html>
   );

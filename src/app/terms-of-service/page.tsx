@@ -16,6 +16,8 @@ export default function TermsOfServicePage() {
     <div className={styles.page}>
       <SmartHeader />
 
+      <main>
+
       <section className={styles.hero}>
         <span className={styles.heroWord} aria-hidden>
           TERMS
@@ -109,6 +111,8 @@ export default function TermsOfServicePage() {
           </div>
         </div>
       </section>
+
+      </main>
 
       <SiteFooter />
       <FloatingActions />
