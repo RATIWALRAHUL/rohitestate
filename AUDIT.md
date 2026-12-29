@@ -192,3 +192,55 @@ trace) — not measured this phase, flagging as unaudited rather than guessing.
 - **Low — `BlogsManager` loading state was plain text, not the `Skeleton` component**
   used by the other 3 admin screens since the earlier pass (it's newer than that work).
   Brought in line for consistency.
+
+---
+
+## Phase 3 additional findings (Animation and Polish)
+
+Most of this phase's checklist was already built in an earlier animation pass this project
+(shared `tokens.ts`, `MotionConfig reducedMotion="user"`, noscript `[data-anim]` fallback, a
+blanket `@media (prefers-reduced-motion: reduce)` CSS rule, page transitions deliberately
+removed per explicit prior instruction). This phase verified that system live and closed two
+real gaps it found:
+
+- **Auto-advancing carousels ignored `prefers-reduced-motion`.** `HeroSlider.tsx`,
+  `MobileAutoCarousel.tsx` and `PromisesSlider.tsx` each auto-advance on a `setInterval`; the
+  carousel's used `scrollTo({ behavior: "smooth" })`, whose `behavior` argument overrides the
+  page's CSS `scroll-behavior` reduced-motion rule entirely — so reduced-motion users still got
+  continuously auto-moving content. Fixed by checking
+  `matchMedia("(prefers-reduced-motion: reduce)")` in each effect and skipping the auto-advance
+  (manual swipe/dots/drag still work). Verified live on the Vercel deploy with the `emulate`
+  tool's `prefersReducedMotion: "reduce"` option that whileInView-driven reveals already snap
+  instantly instead of animating (confirmed opacity reaches 1 within ~120ms of entering view,
+  well under the normal 600ms reveal duration).
+- **No `:focus-visible` parity for keyboard users on hover-polished elements.** Native default
+  focus outlines were intact (no `outline: none` reset anywhere), but none of the custom hover
+  affordances (card lift, image zoom, arrow slide, accordion row highlight, gallery
+  close/nav button hover) had an equivalent for keyboard focus — mouse users got richer feedback
+  than keyboard users on the same interactive elements. Added `:focus-visible` mirroring the
+  existing `:hover` rule (same transform values, no new visual language) plus a visible outline
+  ring, to: `.pill`/`.pill-arrow`/`.pill-dark` (globals.css — covers the shared `Pill` component
+  used ~28 places and any other element reusing these classes), `.projectCard`/`.moreCard` and
+  their image/footer children (Home.module.css), `.row` (ServicesAccordion), `.card .img` /
+  `.closeBtn` / `.navBtn` (ProjectGallery lightbox).
+- **No-layout-shift audit**: one pre-existing, deliberate exception found beyond the
+  already-documented accordion height-morph — the slide-indicator dots (`HeroSlider`,
+  `MobileAutoCarousel`, admin `Auth.module.css`) animate `width` directly (circle → pill) rather
+  than `transform`. Left as-is: Lighthouse/Phase 1 measured CLS at 0.00 on every traced page, the
+  element is tiny and self-contained (doesn't push surrounding layout beyond its own flex-gap
+  neighbors), and rewriting a width-grow as a non-distorting `transform: scale` would need
+  compensating the border-radius/padding touch-target trick for arguably no real-world benefit.
+  Flagging the judgment call rather than silently leaving it undocumented.
+- Page-transition/loading-screen behavior: confirmed `PageTransition` component is still absent
+  (correctly removed per earlier explicit instruction) and `layout.tsx` renders `{children}`
+  directly inside `SmoothScroll` with no wrapper that could reintroduce a blocking transition;
+  existing route `loading.tsx` files are genuine Suspense fallbacks, not artificial pacing.
+- Hover-timing consistency: Phase 2's new touch-target CSS on `MobileAutoCarousel`'s dots
+  (`0.25s ease` for width/background) matches the pre-existing sibling pattern already used by
+  `HeroSlider`'s own dots — no drift introduced.
+
+**Not done this phase**: did not re-run Lighthouse (that's Phase 1/7's job, scores here are
+already capped mainly by HIGH-1/HIGH-4 which Phase 2 fixed); did not manually tab through every
+page with a real keyboard in a live browser session (verified via CSS reasoning + the existing
+working `:hover` rules being mirrored exactly, not reinvented); did not audit admin-only pages'
+animations (out of scope — public site is the priority, admin already has some focus handling).

@@ -42,7 +42,8 @@
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.card:hover .img {
+.card:hover .img,
+.card:focus-visible .img {
   transform: scale(1.04);
 }
 
@@ -87,7 +88,9 @@
 }
 
 .closeBtn:hover,
-.navBtn:hover {
+.navBtn:hover,
+.closeBtn:focus-visible,
+.navBtn:focus-visible {
   background: #fff;
   color: var(--color-navy);
 }

@@ -19,7 +19,8 @@
   transition: background 0.25s ease, color 0.25s ease, padding 0.25s ease;
 }
 
-.row:hover:not(.rowOpen) {
+.row:hover:not(.rowOpen),
+.row:focus-visible:not(.rowOpen) {
   background: rgba(255, 255, 255, 0.04);
   color: #fff;
 }

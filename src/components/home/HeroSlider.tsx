@@ -46,6 +46,7 @@ export function HeroSlider() {
   const landY = useTransform(scrollYProgress, [0, 1], isDesktop ? [0, 60] : [0, 0]);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = setInterval(() => {
       setActive((prev) => (prev + 1) % SLIDES.length);
     }, 5500);

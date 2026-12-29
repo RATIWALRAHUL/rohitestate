@@ -109,9 +109,19 @@ img {
   white-space: nowrap;
 }
 
-.pill:hover {
+.pill:hover,
+.pill:focus-visible {
   transform: translateY(-1px);
   box-shadow: 0 8px 22px rgba(7, 21, 37, 0.14);
+}
+
+.pill:focus-visible {
+  outline: 2px solid var(--color-navy);
+  outline-offset: 3px;
+}
+
+.pill-dark:focus-visible {
+  outline-color: #fff;
 }
 
 .pill-arrow {
@@ -129,7 +139,8 @@ img {
   transition: transform 0.2s ease;
 }
 
-.pill:hover .pill-arrow {
+.pill:hover .pill-arrow,
+.pill:focus-visible .pill-arrow {
   transform: translateX(2px);
 }
 
