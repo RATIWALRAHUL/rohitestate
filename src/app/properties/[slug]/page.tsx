@@ -74,6 +74,8 @@ export default async function PropertyDetailPage({
       />
       <SmartHeader />
 
+      <main>
+
       {/* 1. Panoramic Hero with Giant Property Name Watermark */}
       <section id="top" className={styles.hero}>
         <Image
@@ -329,6 +331,8 @@ export default async function PropertyDetailPage({
       </section>
 
       {/* 10. Editorial Footer */}
+      </main>
+
       <SiteFooter />
 
       <FloatingActions />

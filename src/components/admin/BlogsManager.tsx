@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { Skeleton } from "@/components/ui/Skeleton";
 import styles from "./BlogsManager.module.css";
 
 interface BlogPost {
@@ -337,7 +338,17 @@ export function BlogsManager() {
       )}
 
       {loading ? (
-        <p className={styles.countText}>Loading articles...</p>
+        <div className={styles.listGrid}>
+          {Array.from({ length: 4 }).map((_, i) => (
+            <div key={i} className={styles.blogCard}>
+              <Skeleton height="auto" width="100%" className={styles.blogImg} />
+              <div className={styles.blogBody}>
+                <Skeleton height={16} width="70%" />
+                <Skeleton height={12} width="45%" />
+              </div>
+            </div>
+          ))}
+        </div>
       ) : blogs.length === 0 ? (
         <div className={styles.emptyBox}>
           No blog posts yet. Click <strong>+ New Article</strong> to publish your first guide.

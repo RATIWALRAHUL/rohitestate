@@ -7,6 +7,8 @@ export default function NotFound() {
   return (
     <div className={styles.page}>
       <SmartHeader />
+
+      <main>
       <section
         className={styles.whySection}
         style={{ minHeight: "60vh", display: "flex", alignItems: "center" }}
@@ -31,6 +33,8 @@ export default function NotFound() {
           </div>
         </div>
       </section>
+      </main>
+
       <SiteFooter />
     </div>
   );

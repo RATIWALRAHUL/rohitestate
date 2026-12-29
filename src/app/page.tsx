@@ -109,6 +109,7 @@ export default function HomePage() {
       {/* 1. Transparent Top / Scroll-Stop Floating Glass Header */}
       <SmartHeader />
 
+      <main>
       {/* 2. Compact Full-Width 3-Slide Panoramic Hero with LAND Behind Hills */}
       <HeroSlider />
 
@@ -216,7 +217,7 @@ export default function HomePage() {
             label="Featured townships"
           >
             {FEATURED_TOWNSHIPS.map((t, idx) => (
-              <Reveal key={t.name} delay={idx * 0.08}>
+              <Reveal key={t.name} delay={idx * 0.08} viewportRootSelector={`.${styles.showcaseGrid}`}>
                 <Link href={`/properties/${t.slug}`} className={styles.projectCard}>
                   <div className={styles.projectImgWrap}>
                     <ClipReveal
@@ -226,6 +227,7 @@ export default function HomePage() {
                       delay={idx * 0.08}
                       fill
                       sizes="(max-width: 860px) 78vw, (max-width: 1024px) 50vw, 33vw"
+                      viewportRootSelector={`.${styles.showcaseGrid}`}
                     />
                     <span className={styles.projectRera}>RERA: {t.rera}</span>
                   </div>
@@ -253,7 +255,12 @@ export default function HomePage() {
             label="More verified townships"
           >
             {MORE_TOWNSHIPS.map((t, idx) => (
-              <Reveal key={t.name} delay={idx * 0.08} direction={idx % 2 === 0 ? "left" : "right"}>
+              <Reveal
+                key={t.name}
+                delay={idx * 0.08}
+                direction={idx % 2 === 0 ? "left" : "right"}
+                viewportRootSelector={`.${styles.moreGrid}`}
+              >
                 <Link href={`/properties/${t.slug}`} className={styles.moreCard}>
                   <ClipReveal
                     src={t.image}
@@ -263,6 +270,7 @@ export default function HomePage() {
                     width={140}
                     height={105}
                     sizes="(max-width: 860px) 78vw, 140px"
+                    viewportRootSelector={`.${styles.moreGrid}`}
                   />
                   <div className={styles.moreBody}>
                     <h3 className={styles.whyCardTitle}>{t.name}</h3>
@@ -320,7 +328,12 @@ export default function HomePage() {
           </p>
           <div className={styles.whyGrid} data-lenis-prevent>
             {WHY_NAVI_MUMBAI.map((item, idx) => (
-              <Reveal key={item.title} delay={idx * 0.08} className={styles.whyCard}>
+              <Reveal
+                key={item.title}
+                delay={idx * 0.08}
+                className={styles.whyCard}
+                viewportRootSelector={`.${styles.whyGrid}`}
+              >
                 <Image
                   src={item.image}
                   alt={item.alt}
@@ -393,6 +406,8 @@ export default function HomePage() {
           </p>
         </Reveal>
       </section>
+
+      </main>
 
       {/* 11. Complete Editorial Footer */}
       <SiteFooter />

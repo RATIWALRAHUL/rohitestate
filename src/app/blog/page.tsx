@@ -32,6 +32,8 @@ export default async function BlogPage() {
     <div className={styles.page}>
       <SmartHeader />
 
+      <main>
+
       <section className={styles.hero}>
         <span className={styles.heroWord} aria-hidden>
           BLOG
@@ -117,6 +119,8 @@ export default async function BlogPage() {
           )}
         </div>
       </section>
+
+      </main>
 
       <SiteFooter />
       <FloatingActions />

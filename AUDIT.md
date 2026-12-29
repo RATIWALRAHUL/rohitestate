@@ -169,3 +169,26 @@ trace) — not measured this phase, flagging as unaudited rather than guessing.
   and anything the live-site checks surfaced as worth tracing back to a file.
 - Dependency vulnerability scan (`npm audit` or similar) not run this phase — recommend
   running it explicitly in Phase 5.
+
+---
+
+## Phase 2 additional findings (not in the original Phase 1 pass)
+
+- **HIGH — scroll-reveal cards could stay permanently invisible inside the mobile
+  swipe carousels.** The true-viewport re-check (using `emulate`'s viewport override,
+  which does bypass the `resize_page` clamp noted above — confirmed working) found that
+  `Reveal`/`ClipReveal` cards in `showcaseGrid`, `moreGrid` and `whyGrid` use
+  `whileInView` with the default viewport root (the page). Inside a horizontally
+  `overflow-x: auto` container, a card can be vertically in view while still
+  horizontally scrolled offscreen (or vice versa during a fast swipe); this reproduced
+  as cards 3-4 of the "Why Navi Mumbai" row staying at `opacity: 0.001` forever after
+  being scrolled into view both ways, on the *live* site, not just a local test.
+  Fixed: `Reveal`/`ClipReveal` now accept an optional `viewportRootSelector` (a CSS
+  selector string, not a ref, since the pages composing these grids are Server
+  Components) resolved client-side via a new `useViewportRoot` hook, and wired to the
+  three swipeable grids in `src/app/page.tsx`. Verified fixed locally with the same
+  repro steps (step-scroll + horizontal scroll + dwell). Could not re-verify against
+  the live deploy since this phase's commits aren't deployed yet.
+- **Low — `BlogsManager` loading state was plain text, not the `Skeleton` component**
+  used by the other 3 admin screens since the earlier pass (it's newer than that work).
+  Brought in line for consistency.

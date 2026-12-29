@@ -19,6 +19,8 @@ export default function ContactPage() {
     <div className={styles.page}>
       <SmartHeader />
 
+      <main>
+
       <section className={styles.hero}>
         <p aria-hidden className={styles.heroBigWord}>
           CONTACT
@@ -84,6 +86,8 @@ export default function ContactPage() {
           </Reveal>
         </div>
       </section>
+
+      </main>
 
       <SiteFooter />
 

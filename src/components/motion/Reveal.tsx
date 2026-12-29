@@ -3,6 +3,7 @@
 import { motion, type Variants } from "framer-motion";
 import type { ReactNode } from "react";
 import { DURATION, EASE } from "./tokens";
+import { useViewportRoot } from "./useViewportRoot";
 
 const OFFSETS: Record<"up" | "left" | "right", { x: number; y: number }> = {
   up: { x: 0, y: 24 },
@@ -17,6 +18,7 @@ export function Reveal({
   type = "fade",
   className,
   ariaHidden,
+  viewportRootSelector,
 }: {
   children: ReactNode;
   delay?: number;
@@ -24,8 +26,16 @@ export function Reveal({
   type?: "fade" | "scale";
   className?: string;
   ariaHidden?: boolean;
+  /** CSS selector of an ancestor `overflow-x: auto` container (e.g. a mobile
+   * swipe carousel's track, pass `styles.someGrid` as `.${styles.someGrid}`)
+   * - without it, whileInView's default root (the page viewport) can miss
+   * cards that are vertically in view but still horizontally scrolled
+   * offscreen inside that container. A selector (not a ref) is used because
+   * the pages composing these grids are Server Components. */
+  viewportRootSelector?: string;
 }) {
   const offset = OFFSETS[direction];
+  const viewportRoot = useViewportRoot(viewportRootSelector);
 
   const variants: Variants =
     type === "scale"
@@ -54,7 +64,7 @@ export function Reveal({
       className={className}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true }}
+      viewport={{ once: true, root: viewportRoot }}
       variants={variants}
     >
       {children}

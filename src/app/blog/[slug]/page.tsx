@@ -77,6 +77,8 @@ export default async function BlogDetailPage({
     <div className={styles.page}>
       <SmartHeader />
 
+      <main>
+
       <article>
         <header className={styles.articleHero}>
           <div className={styles.container}>
@@ -174,6 +176,8 @@ export default async function BlogDetailPage({
           </div>
         </section>
       )}
+
+      </main>
 
       <SiteFooter />
       <FloatingActions />
