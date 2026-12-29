@@ -51,3 +51,6 @@ desktop.ini
 .idea/
 *.swp
 *.swo
+
+# audit artifacts (screenshots, Lighthouse reports, traces) - kept locally only, not in git
+/audit/
