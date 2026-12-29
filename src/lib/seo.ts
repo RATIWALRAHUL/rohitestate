@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 
 export const SITE_NAME = "PlotInNaviMumbai";
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.plotinnavimumbai.com";
+// shortcut: pointed at the .vercel.app URL because plotinnavimumbai.com's
+// domain alias is currently stale/broken; switch back once that's fixed.
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://rohitestate-five.vercel.app";
 
 export const CONTACT = {
   phoneDisplay: "+91 74248 45316",
