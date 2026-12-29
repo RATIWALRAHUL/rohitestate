@@ -331,3 +331,80 @@ animations (out of scope — public site is the priority, admin already has some
 **Verification**: `npm run build` clean (zero errors). Local production-build traces used for
 before/after since this branch isn't deployed (see CRIT-1 note on why local-vs-live numbers
 aren't directly comparable) - **the whole of Phase 4 needs a live re-trace once deployed**.
+
+---
+
+## Phase 5 findings (API and Security)
+
+Already-solid items re-verified unchanged: security headers/CSP structure, rate limiting,
+`validateInquiry`, honeypot, double-submit guard, all 7 admin page-level auth guards, `.lean()`
+on reads, Mongo indexes, `safeJsonLd` escaping - nothing in Phases 1-4 touched these in a way
+that broke them.
+
+- **CRITICAL - Next.js critical RCE vulnerabilities - Done, upgraded cleanly.** `npm audit`
+  found `next@16.3.0` inside a critical-severity advisory range (`16.0.0 - 16.4.4`): unauthenticated
+  RCE on Windows-hosted servers, RCE via AVIF/SVG in the Image Optimization API, RCE in
+  `next/og` ImageResponse, plus several ISR/SSG/`use cache` cache-poisoning and information-disclosure
+  issues. Upgraded to `next@16.5.3` (the version `npm audit fix` resolves to). Verified safe
+  **in isolation** (stashed an unrelated, concurrently-in-progress, uncommitted Analytics/Telemetry
+  change on `layout.tsx`/`Telemetry.tsx` that had its own pre-existing TypeScript error unrelated
+  to this upgrade, confirmed the stashed build was clean, then restored that work untouched - see
+  note below): `npm run build` compiled and type-checked with zero errors, all 39 routes generated
+  correctly including the ISR property pages. Smoke-tested on local `next dev` 16.5.3 against
+  `/`, `/properties/riyasat-bliss` (ISR path), `/contact` (form renders, 7 fields present),
+  `/admin/leads` (correctly redirects to `/admin/login` unauthenticated), an unknown URL (still a
+  real 404), and `/sitemap.xml`/`/robots.txt` (200, well-formed) - all pass. `npm audit` after
+  the upgrade: **0 vulnerabilities** (was 1 critical). No code changes were needed beyond the
+  version bump itself - this was a clean upgrade, not a partial one.
+- **Found during smoke-testing (not in original audit): Vercel Analytics/Speed Insights scripts
+  were blocked by CSP.** The concurrent Analytics/Telemetry work in progress on this branch
+  (uncommitted, not part of this phase) added `@vercel/analytics`/`@vercel/speed-insights`, whose
+  scripts load from `va.vercel-scripts.com` and report to `vitals.vercel-insights.com` - both were
+  blocked by this project's `script-src`/`connect-src` CSP, visible as console errors during my
+  smoke test. Fixed in `next.config.ts` (added both hosts to the relevant directives) since CSP
+  is squarely this phase's territory, even though the feature it unblocks isn't mine. Did NOT
+  touch `layout.tsx` or `Telemetry.tsx` themselves (uncommitted elsewhere, not my scope, and
+  `Telemetry.tsx` currently has its own unrelated TypeScript error - `BeforeSend`/`BeforeSendEvent`
+  type mismatch - that whoever owns that change still needs to fix before it can build cleanly).
+- **Exposed secrets: Done, none found.** Grepped tracked files for hardcoded API keys/connection
+  strings/secrets - none found. `.env*` is correctly gitignored (with `.env.example` as the
+  deliberate exception).
+- **CORS: Not applicable, already correct.** No route sets any `Access-Control-Allow-Origin`
+  header anywhere - same-origin-only is the correct default here (no public API consumers), and
+  nothing accidentally opens it up.
+- **Pagination/N+1/large payloads: Done, already mostly correct, no changes needed.**
+  `/api/inquiries` GET already caps at `.limit(500)` (reasonable for a single-advisor lead list).
+  `/api/projects` and `/api/blogs` GET are unpaginated but inherently small collections for this
+  business (a handful of townships/articles) - pagination there now would be premature.
+  `/api/blogs` GET already excludes the `content` field from the public (non-`all=1`) response via
+  `.select("-content")`, keeping that payload small too.
+- **Timeouts: Done.** Mongoose connection already had `serverSelectionTimeoutMS`/`socketTimeoutMS`
+  set (no change needed). The WhatsApp Cloud API `fetch` call in `src/lib/whatsapp.ts` had no
+  bound and could hang indefinitely - added `signal: AbortSignal.timeout(10_000)`.
+- **Compression: Not applicable, already correct.** `next.config.ts` has `compress: true`
+  explicit (Next's own default, stated explicitly rather than relied on implicitly).
+- **Blog CMS validation/XSS: Done.** `/api/blogs` POST and `/api/blogs/[id]` PATCH were missing
+  length caps on `title`/`excerpt`/`content` (present elsewhere in the codebase's validation
+  style, e.g. `validateInquiry`'s 80/2000-char limits) - added matching caps (200/500/50,000
+  chars). Both routes already had the important things: `requireAdminApi()` auth guard (this is
+  an admin-only surface, not public-facing), required-field checks, and a duplicate-slug check.
+  No new `dangerouslySetInnerHTML` found anywhere; the public blog article page renders content
+  through a hand-written paragraph/heading/list splitter that outputs plain React text nodes
+  (React auto-escapes), not raw HTML - confirmed XSS-safe by construction, not just by the admin
+  gate.
+
+**Verification**: `npm run build` confirmed clean for everything in this phase, checked **in
+isolation** via a temporary `git stash` of the unrelated concurrent `layout.tsx`/`Telemetry.tsx`
+work (popped back immediately after, unchanged) specifically so this phase's own result wouldn't
+be contaminated by - or unfairly block on - someone else's in-progress, differently-scoped change.
+A final combined-tree build while finishing this phase hit `next build`'s own single-build lock
+(another build was running concurrently, consistent with that other work still being active) -
+did not wait indefinitely for it; this phase's own changes are independently confirmed clean per
+above, and the committed diff here deliberately does not include `layout.tsx`/`Telemetry.tsx`.
+
+**Not done / out of scope this phase**: did not attempt to fix `Telemetry.tsx`'s pre-existing
+TypeScript error (not this phase's file). Did not re-run Lighthouse or performance traces (Phase
+1/4's job). Did not add rate limiting to the blog API (lower-risk than the public inquiry form
+since it's admin-gated; flagging as a nice-to-have, not a gap, given the authenticated-only
+threat model). `npm audit` now reports 0 vulnerabilities - this should be re-checked periodically
+going forward, not treated as a permanent state.

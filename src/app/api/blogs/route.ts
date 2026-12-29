@@ -75,14 +75,14 @@ export async function POST(req: Request) {
     const published = body?.published !== false;
     const rawSlug = slugifyBlogTitle(String(body?.slug ?? title));
 
-    if (!title) {
-      return NextResponse.json({ error: "Article title is required." }, { status: 400 });
+    if (!title || title.length > 200) {
+      return NextResponse.json({ error: "Article title is required (max 200 characters)." }, { status: 400 });
     }
-    if (!excerpt) {
-      return NextResponse.json({ error: "Short summary / excerpt is required." }, { status: 400 });
+    if (!excerpt || excerpt.length > 500) {
+      return NextResponse.json({ error: "Short summary / excerpt is required (max 500 characters)." }, { status: 400 });
     }
-    if (!content) {
-      return NextResponse.json({ error: "Article content is required." }, { status: 400 });
+    if (!content || content.length > 50000) {
+      return NextResponse.json({ error: "Article content is required (max 50,000 characters)." }, { status: 400 });
     }
     if (!rawSlug) {
       return NextResponse.json({ error: "A valid URL slug is required." }, { status: 400 });

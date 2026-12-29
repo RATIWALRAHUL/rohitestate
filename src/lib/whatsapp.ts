@@ -48,6 +48,7 @@ async function sendWhatsAppText(to: string, body: string): Promise<boolean> {
         type: "text",
         text: { preview_url: false, body },
       }),
+      signal: AbortSignal.timeout(10_000),
     });
 
     if (!res.ok) {
