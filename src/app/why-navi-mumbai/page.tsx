@@ -89,7 +89,7 @@ export default function WhyNaviMumbaiPage() {
           src="https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/atal-setu.webp?tr=f-webp,q-82"
           alt="Atal Setu bridge connecting Mumbai and Navi Mumbai at sunset"
           fill
-          priority
+          preload
           sizes="100vw"
           className={styles.heroBg}
         />

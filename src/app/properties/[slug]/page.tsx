@@ -82,7 +82,7 @@ export default async function PropertyDetailPage({
           src={project.heroImage}
           alt={`${project.name} — ${project.location}`}
           fill
-          priority
+          preload
           sizes="100vw"
           className={styles.heroBg}
         />

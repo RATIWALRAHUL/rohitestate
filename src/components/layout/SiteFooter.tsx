@@ -14,7 +14,7 @@ export function SiteFooter() {
             <Link href="/" aria-label="PlotInNaviMumbai Home" className={styles.logoLink}>
               {/* eslint-disable-next-line @next/next/no-img-element -- transparent white brand logo */}
               <img
-                src="https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/logo-light.webp?tr=f-webp,q-82"
+                src="https://ik.imagekit.io/fny3bw0st/plotinnavimumbai/site/logo-light.webp?tr=f-webp,q-82,w-240"
                 alt="PlotInNaviMumbai — Trust, Transparency, Growth"
                 className={styles.logoImg}
               />

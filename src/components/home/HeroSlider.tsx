@@ -67,7 +67,15 @@ export function HeroSlider() {
             alt={slide.alt}
             fill
             sizes="100vw"
-            priority={idx === 0}
+            // next/image's `priority`/`preload` prop is for a single definite
+            // LCP candidate; this carousel mounts 3 full-size images at once
+            // (only one visible via CSS), which is exactly the case Next's
+            // own docs say to use `fetchPriority` for instead (v16 image.md).
+            // `loading="eager"` is applied per-slide (not to all 3 via shared
+            // props), so only the active slide skips the default lazy - the
+            // other two stay lazy, same intent the docs warn to preserve.
+            fetchPriority={idx === 0 ? "high" : undefined}
+            loading={idx === 0 ? "eager" : "lazy"}
             className={styles.bgImg}
           />
         </div>

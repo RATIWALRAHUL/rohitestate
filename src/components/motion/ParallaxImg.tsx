@@ -14,6 +14,7 @@ export function ParallaxImg({
   wrapClassName,
   width,
   height,
+  sizes,
   range = 40,
 }: {
   src: string;
@@ -22,6 +23,7 @@ export function ParallaxImg({
   wrapClassName?: string;
   width: number;
   height: number;
+  sizes?: string;
   range?: number;
 }) {
   const ref = useRef<HTMLImageElement>(null);
@@ -40,6 +42,7 @@ export function ParallaxImg({
         alt={alt}
         width={width}
         height={height}
+        sizes={sizes}
         className={className}
         style={{ y }}
       />

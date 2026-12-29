@@ -176,6 +176,7 @@ export default function HomePage() {
           wrapClassName={styles.founderPhotoWrap}
           width={864}
           height={983}
+          sizes="(max-width: 720px) 260px, (max-width: 1306px) 400px, 505px"
         />
       </section>
 

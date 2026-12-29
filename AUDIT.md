@@ -244,3 +244,90 @@ already capped mainly by HIGH-1/HIGH-4 which Phase 2 fixed); did not manually ta
 page with a real keyboard in a live browser session (verified via CSS reasoning + the existing
 working `:hover` rules being mirrored exactly, not reinvented); did not audit admin-only pages'
 animations (out of scope — public site is the priority, admin already has some focus handling).
+
+---
+
+## Phase 4 findings (Performance and Images)
+
+- **CRIT-1 — Done.** Root cause found via `node_modules/next/dist/docs`: Next.js 16
+  **deprecated the `priority` prop** in favor of `preload`, and explicitly documents that
+  neither `preload` nor `loading="eager"` should be used when multiple images could be the
+  LCP candidate depending on state (exactly `HeroSlider`'s 3-slides-mounted-at-once case) -
+  the docs' own recommended fix for that case is `fetchPriority="high"` instead. Applied
+  `fetchPriority={idx === 0 ? "high" : undefined}` plus `loading={idx === 0 ? "eager" :
+  "lazy"}` per-slide (not shared across all three, so only the active slide skips the
+  default lazy - the other two still lazy-load, same intent the docs warn to preserve).
+  Re-ran `performance_start_trace` + `LCPDiscovery` insight on the **live** site first to
+  reconfirm the baseline (fresh numbers, not reused from Phase 1): LCP 3,114 ms, load delay
+  195 ms, **`fetchpriority=high` check: FAILED** (`Initial priority: Low` → bumped to `High`
+  only later by the renderer, which is the actual mechanism behind the delay). After the fix,
+  local production build (same Slow-4G/4x-CPU throttle): **`fetchpriority=high`: PASSED**,
+  **`loading=lazy` check: PASSED**. Load delay dropped from a local pre-fix **2,573 ms**
+  (fetchPriority present but still defaulting to `loading=lazy`, an intermediate state caught
+  mid-fix) to **145 ms** post-fix - a direct, measured confirmation the discovery mechanism
+  itself is now correct. Absolute local LCP (3,588 ms) isn't directly comparable to the live
+  number (3,114 ms): local has no CDN edge cache (`x-vercel-cache: HIT`/`age` on live means
+  real users mostly aren't paying the full cold-fetch cost Phase 1 measured either) and this
+  run's "render delay" subpart (1,568 ms) looked like local-environment noise, not something
+  tied to this fix - **this whole branch needs a real LCP re-trace against the live URL once
+  it's actually deployed**, which I could not do (not deployed, per instructions).
+  Same deprecated-prop issue (just `priority`, not the multi-candidate case) was also present
+  on the two single-hero-image pages and fixed the same way: `src/app/why-navi-mumbai/page.tsx`
+  and `src/app/properties/[slug]/page.tsx` now use `preload` instead of `priority`.
+
+- **HIGH-2 — Done.** Logo is served directly from ImageKit via a raw `<img>` (not
+  `next/image`) with only `f-webp,q-82` transform params - no width constraint, so ImageKit
+  served its default/full size regardless of the ~48-95px display height. Added `,w-240` to
+  the ImageKit transform query (generous 2-3x headroom over the largest actual display size
+  across breakpoints, still far below the original 1536px). Fixed in all 8 places the logo
+  is rendered, not just the 2 AUDIT.md named: `SmartHeader.tsx`, `SiteFooter.tsx`,
+  `PageLoader.tsx`, `AdminShell.tsx` (both its instances), and the 3 standalone admin auth
+  pages (`login`, `forgot-password`, `reset-password`) - same unsized `<img>` pattern,
+  same fix, for consistency and because they're wasted bytes regardless of being
+  outside Lighthouse's crawl scope.
+
+- **HIGH-3 — Done.** `ParallaxImg` didn't accept or forward a `sizes` prop at all, so
+  `next/image` fell back to its default responsive `srcset` selection without any viewport
+  hint. Added an optional `sizes` prop to the component and computed real breakpoint values
+  from `.founderPhoto`'s actual CSS (`height: clamp(380px, 44vw, 575px)` desktop / `height:
+  clamp(238px, 66vw, 290px)` mobile, at a fixed ~0.879 intrinsic aspect ratio): `sizes="(max-
+  width: 720px) 260px, (max-width: 1306px) 400px, 505px"`, wired into its one usage in
+  `src/app/page.tsx`.
+
+- **MED-1 — Investigated, could not reproduce; not silently "fixed".** Tried to reproduce the
+  console warning on the live site across two fresh reloads with an 6-8s wait (the warning's
+  own text says it fires "a few seconds" after the load event) under the same Slow-4G/4x-CPU
+  conditions used elsewhere this phase - zero console messages of any kind both times. Did not
+  change any CSS-chunking code based on a warning I couldn't currently observe. Possible this
+  was transient/load-dependent in Phase 1's run, or has since changed; recommend re-checking in
+  Phase 7's verification pass once more pages' worth of real browsing has happened, rather than
+  treating this as settled.
+
+- **MED-2 — Done.** No `browserslist` config existed anywhere (`package.json`, no
+  `.browserslistrc`) and `tsconfig.json`'s `target: "ES2022"` only governs type-checking, not
+  Next's SWC/Turbopack bundling target. Added an explicit `browserslist` field to
+  `package.json` targeting the last 2 versions of Chrome/Firefox/Safari/Edge plus `not dead` -
+  there's no stated or found requirement anywhere in the codebase to support older browsers
+  (no IE-specific CSS, no legacy polyfill imports found).
+
+- **MED-3 — Partially addressed.** The property detail page's own hero image
+  (`src/app/properties/[slug]/page.tsx`) was using the same deprecated `priority` prop as
+  CRIT-1 (single-candidate case here, so switched to `preload`, the correct replacement per
+  the v16 docs rather than `fetchPriority`). This is the same root-cause family as CRIT-1 and
+  plausibly explains some of the 621 ms render-delay gap, but I did not find or confirm a
+  *separate* client-component-blocking-hydration cause specific to this route beyond that -
+  `ProjectGallery` (the route's one client component) renders well below the hero section, not
+  above it, so it shouldn't be blocking the LCP image's own commit. This needs a fresh trace
+  against the live URL after deploy to see if the `preload` fix alone closed the gap, or if
+  there's more to find - **flagging as not fully closed out**, not claiming it's Done.
+
+- **General sweep (item 7)**: no other `priority`-prop usages remained anywhere in `src`
+  after the fixes above (checked via grep). No obviously-unused dependency found in
+  `package.json` (`framer-motion`, `lenis`, `mongoose`, `sharp` are all actively imported
+  elsewhere in the codebase). Static-asset `Cache-Control` was already correct
+  (`public, max-age=31536000, must-revalidate` observed on image responses) - no change
+  needed there.
+
+**Verification**: `npm run build` clean (zero errors). Local production-build traces used for
+before/after since this branch isn't deployed (see CRIT-1 note on why local-vs-live numbers
+aren't directly comparable) - **the whole of Phase 4 needs a live re-trace once deployed**.
