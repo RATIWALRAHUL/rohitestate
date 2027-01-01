@@ -7,8 +7,13 @@ import styles from "./Legal.module.css";
 export const metadata = pageMetadata({
   title: "Privacy Policy",
   description:
-    "How PlotInNaviMumbai.com (Riyasat Infra & Advisory) collects, uses, and protects your inquiry details when you request plot information or book a site visit.",
+    "How PlotInNaviMumbai.com collects, uses, and protects your inquiry details when you request plot information or book a site visit.",
   path: "/privacy-policy",
+  keywords: [
+    "PlotInNaviMumbai privacy policy",
+    "data protection Navi Mumbai plot advisory",
+    "real estate inquiry privacy",
+  ],
 });
 
 export default function PrivacyPolicyPage() {
@@ -38,7 +43,7 @@ export default function PrivacyPolicyPage() {
               <h2 className={styles.heading}>1. Information We Collect</h2>
               <p className={styles.text}>
                 When you submit an inquiry form, book a site visit, or contact us directly on
-                PlotInNaviMumbai.com (operated by Riyasat Infra &amp; Advisory), we may collect:
+                PlotInNaviMumbai.com, we may collect:
               </p>
               <ul className={styles.list}>
                 <li>Your full name and phone / WhatsApp number</li>
@@ -66,7 +71,7 @@ export default function PrivacyPolicyPage() {
               <p className={styles.text}>
                 We do not sell, rent, or trade your personal information to third-party marketing
                 agencies or telecallers. Your details are only used by Rohit Kumawat and the
-                authorized Riyasat Infra &amp; Advisory desk to assist with your inquiry.
+                authorized PlotInNaviMumbai.com advisory desk to assist with your inquiry.
               </p>
             </div>
 
@@ -95,7 +100,7 @@ export default function PrivacyPolicyPage() {
                 time by contacting us directly using the details below.
               </p>
               <div className={styles.contactCard}>
-                <strong>Riyasat Infra &amp; Advisory — PlotInNaviMumbai.com</strong>
+                <strong>PlotInNaviMumbai.com — Independent Land Advisory</strong>
                 <span>Office: {CONTACT.address}</span>
                 <span>
                   Phone / WhatsApp:{" "}

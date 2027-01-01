@@ -34,6 +34,17 @@ export async function generateMetadata({
     title: `${project.name} — ${project.location}`,
     description: project.description,
     path: `/properties/${project.slug}`,
+    keywords: [
+      project.name,
+      `${project.name} ${project.location}`,
+      `${project.name} MahaRERA ${project.rera_number}`,
+      `${project.name} plot price`,
+      `plots in ${project.location}`,
+      `${project.theme} plots Panvel`,
+      "NA plots Navi Mumbai",
+      "MahaRERA registered plotted township",
+      project.rera_number,
+    ].filter(Boolean),
   });
 }
 

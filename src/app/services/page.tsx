@@ -14,6 +14,16 @@ export const metadata = pageMetadata({
   description:
     "Independent guidance for residential and commercial plots, document verification (7/12, title, NA & MahaRERA), and family-first guided site visits in Navi Mumbai.",
   path: "/services",
+  keywords: [
+    "plot advisory services Navi Mumbai",
+    "7/12 extract verification Panvel",
+    "MahaRERA plot verification",
+    "NA plot title check Navi Mumbai",
+    "residential plot consultation",
+    "commercial plots Navi Mumbai",
+    "guided site visit Panvel",
+    "land due diligence Maharashtra",
+  ],
 });
 
 const SERVICES = [

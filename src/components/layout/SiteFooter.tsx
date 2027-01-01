@@ -71,7 +71,7 @@ export function SiteFooter() {
 
         <div className={styles.bottom}>
           <p>PLOTINNAVIMUMBAI.COM</p>
-          <p>© 2026 Riyasat Infra &amp; Advisory. All rights reserved.</p>
+          <p>© 2026 PlotInNaviMumbai.com. All rights reserved.</p>
         </div>
       </div>
     </footer>

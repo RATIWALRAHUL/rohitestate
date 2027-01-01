@@ -23,6 +23,14 @@ export async function generateMetadata({
     title: post.title,
     description: post.excerpt,
     path: `/blog/${post.slug}`,
+    keywords: [
+      post.title,
+      post.category,
+      "Navi Mumbai plots",
+      "Panvel land guide",
+      post.author,
+      "PlotInNaviMumbai",
+    ].filter(Boolean),
   });
 }
 

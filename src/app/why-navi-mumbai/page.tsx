@@ -13,6 +13,16 @@ export const metadata = pageMetadata({
   description:
     "Explore the major infrastructure catalysts powering Navi Mumbai plots — Atal Setu (MTHL), Navi Mumbai International Airport, Elevated Metro, Kharghar Corporate Park and Panvel corridors.",
   path: "/why-navi-mumbai",
+  keywords: [
+    "why invest in Navi Mumbai plots",
+    "Atal Setu MTHL property growth",
+    "Navi Mumbai International Airport land",
+    "Kharghar Corporate Park plots",
+    "Navi Mumbai metro corridor real estate",
+    "NAINA Panvel growth corridor",
+    "best node to buy plot in Navi Mumbai",
+    "Ulwe vs Panvel vs Kharghar plots",
+  ],
 });
 
 const CATALYSTS = [

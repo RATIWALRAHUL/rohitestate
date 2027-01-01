@@ -12,6 +12,14 @@ export const metadata = pageMetadata({
   description:
     "Speak directly with Rohit Kumawat for independent, documentation-first plot guidance across Ulwe, Kharghar, Panvel, Taloja and Dronagiri.",
   path: "/contact",
+  keywords: [
+    "book site visit Panvel plots",
+    "contact Rohit Kumawat",
+    "PlotInNaviMumbai contact number",
+    "Navi Mumbai plot inquiry",
+    "weekend plot site visit Navi Mumbai",
+    "plot advisor Panvel Raigad",
+  ],
 });
 
 export default function ContactPage() {

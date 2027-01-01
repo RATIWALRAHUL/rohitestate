@@ -13,8 +13,17 @@ import homeStyles from "../Home.module.css";
 export const metadata = pageMetadata({
   title: "About Rohit Kumawat — Independent Plot Advisor in Navi Mumbai",
   description:
-    "Meet Rohit Kumawat, Founder of PlotInNaviMumbai.com (Riyasat Infra & Advisory). Honest, documentation-first land guidance across Ulwe, Kharghar, Panvel, Taloja and Dronagiri.",
+    "Meet Rohit Kumawat, Founder of PlotInNaviMumbai.com. Honest, documentation-first land guidance across Ulwe, Kharghar, Panvel, Taloja and Dronagiri.",
   path: "/about",
+  keywords: [
+    "Rohit Kumawat land advisor",
+    "independent plot advisor Navi Mumbai",
+    "trusted property advisor Panvel",
+    "documentation first real estate advisory",
+    "no pressure plot guidance Navi Mumbai",
+    "PlotInNaviMumbai founder",
+    "buy land safely Navi Mumbai",
+  ],
 });
 
 const PRINCIPLES = [
@@ -56,7 +65,7 @@ export default function AboutPage() {
               I&apos;m Rohit Kumawat — helping families buy land with clarity.
             </h1>
             <p className={styles.sub}>
-              PlotInNaviMumbai.com (Riyasat Infra &amp; Advisory) was built to replace high-pressure
+              PlotInNaviMumbai.com was built to replace high-pressure
               brokerage pitches with calm, documentation-first guidance across Ulwe, Kharghar,
               Panvel, Taloja and Dronagiri.
             </p>

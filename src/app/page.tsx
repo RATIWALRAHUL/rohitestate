@@ -22,6 +22,21 @@ export const metadata = pageMetadata({
   description:
     "Independent, no-pressure plot advisory for Ulwe, Kharghar, Panvel, Taloja and Dronagiri. Documents checked before any recommendation.",
   path: "/",
+  keywords: [
+    "plots in Navi Mumbai",
+    "buy plot in Panvel",
+    "NA plots Navi Mumbai",
+    "residential plots in Ulwe",
+    "plots in Kharghar",
+    "plots in Taloja",
+    "plots in Dronagiri",
+    "MahaRERA registered plots Navi Mumbai",
+    "gated plotted township near Panvel",
+    "plots near Navi Mumbai International Airport",
+    "plots near Atal Setu MTHL",
+    "clear title land Navi Mumbai",
+    "PlotInNaviMumbai",
+  ],
 });
 
 const WHY_NAVI_MUMBAI = [

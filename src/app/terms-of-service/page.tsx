@@ -9,6 +9,11 @@ export const metadata = pageMetadata({
   description:
     "Terms and conditions governing informational use, property listings, pricing references, and advisory services on PlotInNaviMumbai.com.",
   path: "/terms-of-service",
+  keywords: [
+    "PlotInNaviMumbai terms of service",
+    "real estate disclaimer Navi Mumbai",
+    "plot advisory terms and conditions",
+  ],
 });
 
 export default function TermsOfServicePage() {
@@ -37,7 +42,7 @@ export default function TermsOfServicePage() {
             <div className={styles.block}>
               <h2 className={styles.heading}>1. Informational Purpose Only</h2>
               <p className={styles.text}>
-                PlotInNaviMumbai.com (operated by Riyasat Infra &amp; Advisory) provides
+                PlotInNaviMumbai.com provides
                 independent property information and site-visit coordination for educational and
                 guidance purposes. Nothing published on this website constitutes a binding legal
                 offer, allotment letter, or financial advice.
@@ -48,7 +53,7 @@ export default function TermsOfServicePage() {
               <h2 className={styles.heading}>2. Project Details, Pricing &amp; Availability</h2>
               <p className={styles.text}>
                 Plot sizes, layout visuals, amenities, timelines, and indicative prices displayed
-                on this website are subject to change without prior notice based on developer
+                on this website are subject to change without prior notice based on project
                 updates, inventory availability, and statutory approvals. Always verify final
                 specifications in the official agreement and MahaRERA portal.
               </p>
@@ -77,7 +82,7 @@ export default function TermsOfServicePage() {
             <div className={styles.block}>
               <h2 className={styles.heading}>5. Limitation of Liability</h2>
               <p className={styles.text}>
-                PlotInNaviMumbai.com and Riyasat Infra &amp; Advisory shall not be held liable for
+                PlotInNaviMumbai.com shall not be held liable for
                 any indirect, incidental, or consequential loss arising from reliance on
                 preliminary website content without completing official verification and site
                 inspection.
@@ -100,7 +105,7 @@ export default function TermsOfServicePage() {
                 regulatory changes. For any clarification regarding these terms, reach out to:
               </p>
               <div className={styles.contactCard}>
-                <strong>Riyasat Infra &amp; Advisory — PlotInNaviMumbai.com</strong>
+                <strong>PlotInNaviMumbai.com — Independent Land Advisory</strong>
                 <span>Office: {CONTACT.address}</span>
                 <span>
                   Phone / WhatsApp:{" "}

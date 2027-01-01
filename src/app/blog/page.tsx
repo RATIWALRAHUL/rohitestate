@@ -14,6 +14,15 @@ export const metadata = pageMetadata({
   description:
     "Plain-language guides on buying plots in Navi Mumbai, checking 7/12 extracts, MahaRERA verification, and understanding Panvel, Ulwe, Kharghar, Taloja & Dronagiri.",
   path: "/blog",
+  keywords: [
+    "Navi Mumbai plot buyer guide",
+    "how to check 7/12 extract Maharashtra",
+    "MahaRERA verification guide",
+    "NA plot checklist Panvel",
+    "buying land in Navi Mumbai tips",
+    "Atal Setu real estate blog",
+    "PlotInNaviMumbai blog",
+  ],
 });
 
 function formatDate(iso: string) {
